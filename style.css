@@ -383,6 +383,13 @@ h1, h2, h3, h4, .brand-name, .tagline {
   color: #fff;
 }
 .btn-card:hover { background: var(--stripe-dark); color: #fff; }
+.btn-indicator {
+  background: var(--accent);
+  color: #fffaf4;
+  white-space: normal;
+  text-align: center;
+}
+.btn-indicator:hover { background: var(--accent-dark); color: #fffaf4; }
 .footer-meta {
   text-align: right;
   color: var(--muted);
@@ -454,6 +461,15 @@ h1, h2, h3, h4, .brand-name, .tagline {
 .disclaimer p { margin: 0; }
 .disclaimer strong { font-weight: 700; }
 .disclaimer-bottom { margin: 1.75rem 0 0; }
+
+.indicator-offer {
+  background: var(--accent-soft);
+  border: 1px solid #e4c4ae;
+  border-radius: var(--radius);
+  padding: 1.05rem 1.2rem 1.15rem;
+  margin: 0 0 1.75rem;
+}
+.indicator-offer p { margin: 0 0 0.85rem; }
 
 .steps {
   list-style: none;
@@ -671,6 +687,6 @@ tr:last-child td { border-bottom: 0; }
   .site-header, .site-footer, .toc, .support-block, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
   .article { max-width: none; }
-  .disclaimer, figure.chart, .rule-box, .steps li { break-inside: avoid; }
+  .disclaimer, figure.chart, .rule-box, .steps li, .indicator-offer { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }
