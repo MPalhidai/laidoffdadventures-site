@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Weekly Known Risk Call — Laid Off Dad Ventures</title>
+  <meta name="description" content="A free guide to Weekly Known Risk Call: a weekly 90 DTE long call spread on QQQ, GLD, or TLT, with the entry filters and 30-day exit.">
+  <meta name="author" content="Michael Palhidai">
+  <meta name="theme-color" content="#F6F0E6">
+  <link rel="canonical" href="https://laidoffdadventures.com/trading/weekly-known-risk/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Laid Off Dad Ventures">
+  <meta property="og:title" content="Weekly Known Risk Call">
+  <meta property="og:description" content="A free write-up of Weekly Known Risk Call: a weekly 90 DTE long call spread on QQQ, GLD, or TLT.">
+  <meta property="og:url" content="https://laidoffdadventures.com/trading/weekly-known-risk/">
+  <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Laid_Off_Dad">
+  <meta name="twitter:title" content="Weekly Known Risk Call">
+  <meta name="twitter:description" content="A free write-up of Weekly Known Risk Call: a weekly 90 DTE long call spread on QQQ, GLD, or TLT.">
+  <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Laid Off Dad Ventures — home">
+        <img src="/images/logo.svg" width="36" height="36" alt="">
+        <span class="brand-name">Dadventures</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#projects">Projects</a>
+        <a href="/trading/">Trading guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="guide-main">
+    <article class="article wrap">
+      <div class="guide-toolbar">
+        <a class="back-link" href="/trading/">← All Strategies</a>
+      </div>
+      <p class="kicker"><span>Free guide</span><span>MP 04</span><span>December 18, 2026</span></p>
+      <h1>Weekly Known Risk Call</h1>
+
+      <aside class="disclaimer" role="note">
+        <p><strong>This is not financial or investment advice.</strong> It is a description of a method, not a recommendation to trade any symbol or option.</p>
+      </aside>
+
+      <p class="lede">Weekly Known Risk Call buys a 90-day call spread on QQQ, GLD, or TLT. The long call is used to reduce assignment risk compared with a short put spread. This page describes the rules as written. It is not a recommendation to place the trade.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#theory">Theory</a></li>
+          <li><a href="#position">The position</a></li>
+          <li><a href="#entry-and-exit">Entry and exit</a></li>
+          <li><a href="#notes">Notes</a></li>
+          <li><a href="#recap">Recap</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="theory">Theory</h2>
+      <p>In an uptrend market, the method bets that the market will continue higher. Direction is up. A long call spread buys a call and sells a further call against it. The debit paid is the most the position can lose. That known risk is the point of the structure, compared with a short put spread that can be assigned.</p>
+
+      <h2 id="position">The position</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rule</th>
+              <th scope="col">Setting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Underlyings</td>
+              <td>QQQ, GLD, or TLT</td>
+            </tr>
+            <tr>
+              <td>Contract</td>
+              <td>90 DTE long call spread</td>
+            </tr>
+            <tr>
+              <td>Strikes</td>
+              <td>Short call near <strong>0.10 delta</strong>, long call near <strong>0.50 delta</strong></td>
+            </tr>
+            <tr>
+              <td>Direction</td>
+              <td>Up</td>
+            </tr>
+            <tr>
+              <td>Size</td>
+              <td>3% of available capital</td>
+            </tr>
+            <tr>
+              <td>Frequency</td>
+              <td>Weekly, Monday at 3:45 PM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 0.50 long call is near the money. The 0.10 short call is further out of the money and reduces the debit. If price finishes above the short strike, the spread is worth about the width of the two strikes.</p>
+
+      <h2 id="entry-and-exit">Entry and exit</h2>
+      <ol class="steps">
+        <li><strong>QQQ filter.</strong> Enter QQQ only if ADX is above 15.</li>
+        <li><strong>GLD and TLT filter.</strong> Enter GLD or TLT only if price is above the 20-day EMA. The source line reads “ADX &gt; 15 (QQQ) or &gt; 20 day EMA (GLD, TLT).”</li>
+        <li><strong>Open the spread</strong> on Monday at 3:45 PM, 90 days to expiration.</li>
+        <li><strong>Take profit at Fibonacci levels</strong> if the fill is within $5 of those levels, or exit at 30 days to expiration.</li>
+      </ol>
+      <p>The source notes say “fib levels” and do not name which Fibonacci ratios to use.</p>
+      <p>Public Option Alpha backtests from the notes: <a href="https://app.optionalpha.com/backtests/compare/ZT5178699623818138524?saved=BT517869964270913671" target="_blank" rel="noopener noreferrer">QQQ backtest</a> and <a href="https://app.optionalpha.com/backtests/compare/ZT7178706468900521073?saved=BT317870654527396935" target="_blank" rel="noopener noreferrer">GLD backtest</a>. The TLT line has no link in the source notes. Backtests are historical illustrations, not a forecast.</p>
+
+      <h2 id="notes">Notes</h2>
+      <div class="rule-box">
+        <h3>When the notes say to turn it off</h3>
+        <p>Turn off QQQ and GLD in quadrant 4 of the business cycle, the recession phase. The notes do not apply that switch to TLT.</p>
+      </div>
+
+      <h2 id="recap">Recap</h2>
+      <ul>
+        <li><strong>Idea.</strong> Buy a 90 DTE call spread so the risk is the debit paid, without put assignment.</li>
+        <li><strong>Markets.</strong> QQQ, GLD, or TLT, weekly on Monday at 3:45 PM.</li>
+        <li><strong>Filters.</strong> QQQ needs ADX above 15. GLD and TLT need price above the 20-day EMA.</li>
+        <li><strong>Exit.</strong> Take profit at Fibonacci levels if within $5, or exit at 30 days to expiration.</li>
+      </ul>
+      <section class="support-block" aria-labelledby="support-title">
+        <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
+        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </section>
+
+      <aside class="disclaimer disclaimer-bottom" role="note">
+        <p><strong>This is a description of a method, not a recommendation to trade any symbol or option.</strong> Options can expire worthless, and a short spread can lose more than the credit received.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="support-label">Support my family by leaving a tip</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p><a href="https://michaelpalhidai.com">Michael Palhidai</a></p>
+        <p>© 2026 Laid Off Dad Ventures LLC</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

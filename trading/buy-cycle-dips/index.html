@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buy Cycle Dips — Laid Off Dad Ventures</title>
+  <meta name="description" content="A free guide to the Buy Cycle Dips method: an XSP 30 DTE short put spread after a dip toward the 50-day EMA, with the 9/20 EMA filter.">
+  <meta name="author" content="Michael Palhidai">
+  <meta name="theme-color" content="#F6F0E6">
+  <link rel="canonical" href="https://laidoffdadventures.com/trading/buy-cycle-dips/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Laid Off Dad Ventures">
+  <meta property="og:title" content="Buy Cycle Dips">
+  <meta property="og:description" content="A free write-up of Buy Cycle Dips: an XSP 30 DTE short put spread on a bull-market dip toward the 50-day EMA.">
+  <meta property="og:url" content="https://laidoffdadventures.com/trading/buy-cycle-dips/">
+  <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Laid_Off_Dad">
+  <meta name="twitter:title" content="Buy Cycle Dips">
+  <meta name="twitter:description" content="A free write-up of Buy Cycle Dips: an XSP 30 DTE short put spread on a bull-market dip toward the 50-day EMA.">
+  <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Laid Off Dad Ventures — home">
+        <img src="/images/logo.svg" width="36" height="36" alt="">
+        <span class="brand-name">Dadventures</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#projects">Projects</a>
+        <a href="/trading/">Trading guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="guide-main">
+    <article class="article wrap">
+      <div class="guide-toolbar">
+        <a class="back-link" href="/trading/">← All Strategies</a>
+      </div>
+      <p class="kicker"><span>Free guide</span><span>MP 02</span><span>December 18, 2026</span></p>
+      <h1>Buy Cycle Dips</h1>
+
+      <aside class="disclaimer" role="note">
+        <p><strong>This is not financial or investment advice.</strong> It is a description of a method, not a recommendation to trade any symbol or option.</p>
+      </aside>
+
+      <p class="lede">Buy Cycle Dips looks for a bull-market pullback toward the 50-day EMA, then sells an XSP put spread if the shorter averages are still stacked upward. This page describes the rules as written. It is not a recommendation to place the trade.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#theory">Theory</a></li>
+          <li><a href="#position">The position</a></li>
+          <li><a href="#entry-and-exit">Entry and exit</a></li>
+          <li><a href="#notes">Notes</a></li>
+          <li><a href="#recap">Recap</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="theory">Theory</h2>
+      <p>The method buys a bull-market dip when price is bouncing off a 50-day EMA. Direction is up. EMA means exponential moving average, a moving average that weights recent prices more heavily.</p>
+      <p>The bounce is expressed with a short put spread rather than by buying shares. If price holds or recovers, the spread can keep the credit. The long put caps the risk if the dip keeps going.</p>
+
+      <h2 id="position">The position</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rule</th>
+              <th scope="col">Setting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Contract</td>
+              <td>XSP 30 DTE short put spread</td>
+            </tr>
+            <tr>
+              <td>Strikes</td>
+              <td>Short put near <strong>−0.70 delta</strong>, long put near <strong>−0.30 delta</strong></td>
+            </tr>
+            <tr>
+              <td>Direction</td>
+              <td>Up</td>
+            </tr>
+            <tr>
+              <td>Size</td>
+              <td>10% of available capital</td>
+            </tr>
+            <tr>
+              <td>Frequency</td>
+              <td>1 position</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A −0.70 short put is closer to the money than the −0.45 short put in Sell Insurance. That collects more premium and takes more downside exposure, which is why the notes pair it with a dip-and-bounce setup rather than a weekly schedule.</p>
+
+      <h2 id="entry-and-exit">Entry and exit</h2>
+      <ol class="steps">
+        <li><strong>Wait for the dip.</strong> Price is below the 50-day EMA.</li>
+        <li><strong>Check the shorter trend.</strong> The 9-day EMA is still above the 20-day EMA.</li>
+        <li><strong>Open one spread.</strong> Sell the −0.70 put and buy the −0.30 put, 30 days to expiration. Keep only one position.</li>
+        <li><strong>Take profit at Fibonacci levels</strong> if the fill is within $5 of those levels, or allow the spread to expire.</li>
+      </ol>
+      <p>The source notes say “fib levels” and do not name which Fibonacci ratios to use.</p>
+      <p>A public Option Alpha backtest for this method is linked here: <a href="https://app.optionalpha.com/backtests/test/ZT5178699337840065518?saved=BT817869937771993935" target="_blank" rel="noopener noreferrer">Buy Cycle Dips backtest</a>. Backtests are historical illustrations, not a forecast.</p>
+
+      <h2 id="notes">Notes</h2>
+      <div class="rule-box">
+        <h3>When the notes say to turn it off</h3>
+        <p>Turn the method off in multiyear downtrends.</p>
+      </div>
+
+      <h2 id="recap">Recap</h2>
+      <ul>
+        <li><strong>Idea.</strong> Sell an XSP put spread on a bull-market dip toward the 50-day EMA.</li>
+        <li><strong>Filter.</strong> Price below the 50-day EMA, and the 9-day EMA still above the 20-day EMA.</li>
+        <li><strong>Size.</strong> 10% of available capital, one position at a time.</li>
+        <li><strong>Exit.</strong> Take profit at Fibonacci levels if within $5, or allow expiration.</li>
+      </ul>
+      <section class="support-block" aria-labelledby="support-title">
+        <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
+        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </section>
+
+      <aside class="disclaimer disclaimer-bottom" role="note">
+        <p><strong>This is a description of a method, not a recommendation to trade any symbol or option.</strong> Options can expire worthless, and a short spread can lose more than the credit received.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="support-label">Support my family by leaving a tip</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p><a href="https://michaelpalhidai.com">Michael Palhidai</a></p>
+        <p>© 2026 Laid Off Dad Ventures LLC</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
