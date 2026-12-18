@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Automated Trading Setup v3.0 — Laid Off Dad Ventures</title>
+  <meta name="description" content="A free guide to wiring four Volume Profile Breakout alerts to an Option Alpha paper-trading bot: position size, webhooks, and an end-of-session close.">
+  <meta name="author" content="Michael Palhidai">
+  <meta name="theme-color" content="#F6F0E6">
+  <link rel="canonical" href="https://laidoffdadventures.com/trading/automation/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Laid Off Dad Ventures">
+  <meta property="og:title" content="Automated Trading Setup v3.0">
+  <meta property="og:description" content="How four Volume Profile Breakout signals connect to an Option Alpha paper-trading bot.">
+  <meta property="og:url" content="https://laidoffdadventures.com/trading/automation/">
+  <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Laid_Off_Dad">
+  <meta name="twitter:title" content="Automated Trading Setup v3.0">
+  <meta name="twitter:description" content="How four Volume Profile Breakout signals connect to an Option Alpha paper-trading bot.">
+  <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Laid Off Dad Ventures — home">
+        <img src="/images/logo.svg" width="36" height="36" alt="">
+        <span class="brand-name">Dadventures</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#projects">Projects</a>
+        <a href="/trading/">Trading guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="guide-main">
+    <article class="article wrap">
+      <nav class="version-switch" aria-label="Guide version">
+        <a href="/trading/">v1.0 Manual Guide</a>
+        <a href="/trading/indicators/">v2.0 Indicators</a>
+        <a href="/trading/automation/" aria-current="page">v3.0 Automation Setup</a>
+      </nav>
+      <p class="kicker"><span>Free guide</span><span>Version 3.0</span><span>December 18, 2026</span></p>
+      <h1>Automated trading and setup</h1>
+
+      <aside class="disclaimer" role="note">
+        <p><strong>This is not financial or investment advice.</strong> It is a description of a setup, not a recommendation to trade any symbol or option.</p>
+      </aside>
+
+      <p class="lede">This page describes how the four signals from <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Volume Profile Breakout</a> can be wired to an Option Alpha paper-trading bot. The indicator defaults, including exit rules ER1–ER9, are on the <a href="/trading/indicators/#exit-rules">indicators page</a>. The hand-drawn version of the method is the <a href="/trading/">manual guide</a>.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#paper-trading">Option Alpha account and paper trading</a></li>
+          <li><a href="#webhooks">Four signal webhooks</a></li>
+          <li><a href="#tradingview-alerts">Wiring the four TradingView alerts</a></li>
+          <li><a href="#safety">Operational and safety notes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="paper-trading">Option Alpha account and paper trading</h2>
+      <p>The bot in this setup runs on Option Alpha’s paper-trading account. Paper trading uses live market data, and a broker connection is not required to start.</p>
+      <ul>
+        <li><strong>Position size.</strong> 5% of the account.</li>
+        <li><strong>Contracts.</strong> Calls and puts around 50 delta.</li>
+        <li><strong>Open positions.</strong> One at a time, matching the indicator, which also keeps one position at a time.</li>
+      </ul>
+
+      <h2 id="webhooks">Four signal webhooks</h2>
+      <p>Option Alpha gives each automation a webhook URL in this form:</p>
+      <p><code>https://app.optionalpha.com/api/webhook/...</code></p>
+      <p>The ending is unique to that automation. Build four automations, one per signal name, and paste each URL into the TradingView alert that uses the same name.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Signal</th>
+              <th scope="col">What the automation does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Buy call</th>
+              <td>Opens a call.</td>
+            </tr>
+            <tr>
+              <th scope="row">Sell call</th>
+              <td>Closes the call.</td>
+            </tr>
+            <tr>
+              <th scope="row">Buy put</th>
+              <td>Opens a put.</td>
+            </tr>
+            <tr>
+              <th scope="row">Sell put</th>
+              <td>Closes the put.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On each automation, run <strong>Test Hook</strong>. That sends a sample request to the webhook so you can confirm Option Alpha receives it before any TradingView alert uses the URL.</p>
+
+      <h2 id="tradingview-alerts">Wiring the four TradingView alerts</h2>
+      <p>Create the alerts from <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Volume Profile Breakout</a> on a 2-minute chart. There are four alerts, and each one maps to the automation with the same name.</p>
+      <ol class="steps">
+        <li><strong>Add the indicator.</strong> Put <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Volume Profile Breakout</a> on a 2-minute chart.</li>
+        <li><strong>Create four alerts.</strong> Name them <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>, matching the four signal names.</li>
+        <li><strong>Set the trigger.</strong> Set Trigger to <code>Once Per Bar</code>. An intrabar entry, and the <a href="/trading/indicators/#exit-rules">ER1–ER3</a> take profits, can then send as soon as they happen instead of waiting for the bar to close.</li>
+        <li><strong>Paste the webhook.</strong> Under Notifications, paste the Option Alpha webhook URL for the automation with the same signal name.</li>
+      </ol>
+
+      <h2 id="safety">Operational and safety notes</h2>
+      <ul>
+        <li><strong>Paper-test first.</strong> Run the bot on the paper account and watch a full session before treating the wiring as finished.</li>
+        <li><strong>Confirm delivery.</strong> Use Test Hook, then a real alert, and confirm the webhook arrives before trusting live execution.</li>
+        <li><strong>End of session.</strong> <a href="/trading/indicators/#exit-rules">ER8</a> closes the position at 3:50 PM ET / 2:50 PM CT, on the bar close.</li>
+        <li><strong>Information only.</strong> This page describes how the alerts and automations are connected. It is not a recommendation to trade, and it is not a promise that an alert will fill or that a position will work out.</li>
+      </ul>
+
+      <section class="support-block" aria-labelledby="support-title">
+        <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
+        <p class="support-note">If this helped you land a big win, and to help keep it free unlike paid subscriptions and Discord groups, support my family by leaving a tip here.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </section>
+
+      <aside class="disclaimer disclaimer-bottom" role="note">
+        <p><strong>This is a description of a setup, not a recommendation to trade any symbol or option.</strong> Options can lose 100% of the premium paid.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="support-label">Support my family by leaving a tip</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p><a href="https://michaelpalhidai.com">Michael Palhidai</a></p>
+        <p>© 2026 Laid Off Dad Ventures LLC</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

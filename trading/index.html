@@ -44,6 +44,11 @@
 
   <main id="main" class="guide-main">
     <article class="article wrap">
+      <nav class="version-switch" aria-label="Guide version">
+        <a href="/trading/" aria-current="page">v1.0 Manual Guide</a>
+        <a href="/trading/indicators/">v2.0 Indicators</a>
+        <a href="/trading/automation/">v3.0 Automation Setup</a>
+      </nav>
       <p class="kicker"><span>Free guide</span><span>Version 1.0</span><span>November 11, 2026</span></p>
       <h1>Volume Profile Day Trading</h1>
 
@@ -84,7 +89,7 @@
         <li><strong>Yellow target lines.</strong> Draw a yellow line where the next consolidation starts above, and another where the next consolidation starts below. If none is in view, zoom out until you see one.</li>
         <li><strong>Entries.</strong> Call on a breakout above the top blue line. Put on a breakout below the bottom blue line. Buy an option with the strike at the breakout line or closer to the target, depending on account size and risk tolerance.</li>
         <li><strong>Position.</strong> Buy a 0DTE call or put, sized at 1–5% of your account.</li>
-        <li><strong>Exits.</strong> Sell at the yellow target or on the first candle after it with a wick against you, if price goes back into the consolidation, if a candle closes on the wrong side of the 20 EMA, or if a new consolidation starts (often near an options strike price).</li>
+        <li><strong>Exits.</strong> Sell at the yellow target or on the first candle after it with a wick against you, if price goes back into the consolidation, if 2 consecutive candles close past the 20 SMA, or if a new consolidation starts (often near an options strike price).</li>
       </ol>
 
       <figure class="chart">
@@ -162,11 +167,7 @@
         </div>
         <div>
           <dt>20 SMA</dt>
-          <dd>The average of the last 20 closing prices. On a 2-minute chart that is roughly the last 40 minutes.</dd>
-        </div>
-        <div>
-          <dt>20 EMA</dt>
-          <dd>An average of the last 20 closing prices that gives more weight to the newest ones, so it reacts faster than the 20 SMA. A candle that closes on the wrong side of it means the move is losing steam.</dd>
+          <dd>The average of the last 20 closing prices. On a 2-minute chart that is roughly the last 40 minutes. 2 consecutive closes past it, against the position, are an exit.</dd>
         </div>
         <div>
           <dt>Candle</dt>
@@ -278,7 +279,7 @@
         <li><strong>Four lines.</strong> Two blue at the top and bottom of the current heavy-volume shelf. Two yellow at the starting edges of the next heavy shelves above and below.</li>
         <li><strong>Two tools.</strong> TradingView Visible Range Volume Profile and a 20 SMA on a 2-minute chart. Zoom out for multi-day shelves; zoom in as the day develops.</li>
         <li><strong>One rule.</strong> Do not hold options while price is in consolidation.</li>
-        <li><strong>Exits.</strong> Sell at the yellow target, on a return into the blue box, or when a new shelf starts forming.</li>
+        <li><strong>Exits.</strong> Sell at the yellow target, on a return into the blue box, on 2 consecutive closes past the 20 SMA, or when a new shelf starts forming.</li>
       </ul>
 
       <aside class="disclaimer disclaimer-bottom" role="note">
@@ -288,8 +289,8 @@
       <h2 id="version-history">Version History</h2>
       <ul class="version-list">
         <li><strong>1.0 —</strong> Initial draft release, November 11, 2026.</li>
-        <li><strong>2.0 —</strong> Free indicators with webhooks. Release date TBD.</li>
-        <li><strong>3.0 —</strong> Automated trading and setup. Release date TBD.</li>
+        <li><strong>2.0 —</strong> <a href="/trading/indicators/">Free indicators with webhooks</a>. December 18, 2026.</li>
+        <li><strong>3.0 —</strong> <a href="/trading/automation/">Automated trading and setup</a>. December 18, 2026.</li>
       </ul>
 
       <h2 id="credits">Credits</h2>

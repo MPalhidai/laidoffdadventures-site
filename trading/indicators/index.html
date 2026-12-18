@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Free Indicators with Webhooks v2.0 — Laid Off Dad Ventures</title>
+  <meta name="description" content="A free guide to two TradingView indicators: Multi Timeframe Technical Levels, and Volume Profile Breakout with four webhook signals on a 2-minute chart.">
+  <meta name="author" content="Michael Palhidai">
+  <meta name="theme-color" content="#F6F0E6">
+  <link rel="canonical" href="https://laidoffdadventures.com/trading/indicators/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Laid Off Dad Ventures">
+  <meta property="og:title" content="Free Indicators with Webhooks v2.0">
+  <meta property="og:description" content="Two free TradingView indicators: multi-timeframe levels, and a 2-minute volume-profile breakout with four webhook signals.">
+  <meta property="og:url" content="https://laidoffdadventures.com/trading/indicators/">
+  <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Laid_Off_Dad">
+  <meta name="twitter:title" content="Free Indicators with Webhooks v2.0">
+  <meta name="twitter:description" content="Two free TradingView indicators: multi-timeframe levels, and a 2-minute volume-profile breakout with four webhook signals.">
+  <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Laid Off Dad Ventures — home">
+        <img src="/images/logo.svg" width="36" height="36" alt="">
+        <span class="brand-name">Dadventures</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#projects">Projects</a>
+        <a href="/trading/">Trading guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="guide-main">
+    <article class="article wrap">
+      <nav class="version-switch" aria-label="Guide version">
+        <a href="/trading/">v1.0 Manual Guide</a>
+        <a href="/trading/indicators/" aria-current="page">v2.0 Indicators</a>
+        <a href="/trading/automation/">v3.0 Automation Setup</a>
+      </nav>
+      <p class="kicker"><span>Free guide</span><span>Version 2.0</span><span>December 18, 2026</span></p>
+      <h1>Free indicators with webhooks</h1>
+
+      <aside class="disclaimer" role="note">
+        <p><strong>This is not financial or investment advice.</strong> It is a description of indicator settings, not a recommendation to trade any symbol or option.</p>
+      </aside>
+
+      <p class="lede">These are the two free TradingView indicators I publish, and the defaults they ship with. Multi Timeframe Technical Levels draws the moving averages and ATR levels. Volume Profile Breakout reads a 2-minute volume profile and can send four webhook signals. The hand-drawn version of the same method is the <a href="/trading/">manual guide</a>. Connecting the signals to a paper-trading bot is the <a href="/trading/automation/">automation setup</a>.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#multi-timeframe-technical-levels">Multi Timeframe Technical Levels</a></li>
+          <li><a href="#volume-profile-breakout">Volume Profile Breakout</a></li>
+          <li><a href="#profiles-and-shading">Profiles and shading</a></li>
+          <li><a href="#entries">Entries</a></li>
+          <li><a href="#filters">Filters</a></li>
+          <li><a href="#exit-rules">Exit rules (ER1–ER9)</a></li>
+          <li><a href="#alerts">Alerts</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="multi-timeframe-technical-levels">Multi Timeframe Technical Levels</h2>
+      <p><a href="https://www.tradingview.com/script/8B9JFBOi-Multi-Timeframe-Technical-Levels/" target="_blank" rel="noopener noreferrer">Multi Timeframe Technical Levels</a> draws a rainbow of simple moving averages, plus ATR levels, on the chart:</p>
+      <ul>
+        <li><strong>Chart timeframe.</strong> 9 SMA and 20 SMA.</li>
+        <li><strong>Day.</strong> 20 SMA, 50 SMA, and 200 SMA.</li>
+        <li><strong>Week.</strong> 200 SMA.</li>
+        <li><strong>Month.</strong> 20 SMA.</li>
+        <li><strong>ATR levels.</strong> Drawn with the averages.</li>
+      </ul>
+      <aside class="indicator-offer">
+        <p>The published script is <strong>Multi Timeframe Technical Levels</strong>.</p>
+        <a class="btn btn-indicator" href="https://www.tradingview.com/script/8B9JFBOi-Multi-Timeframe-Technical-Levels/" target="_blank" rel="noopener noreferrer">Open Multi Timeframe Technical Levels on TradingView</a>
+      </aside>
+
+      <h2 id="volume-profile-breakout">Volume Profile Breakout</h2>
+      <p><a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Volume Profile Breakout</a> runs on a 2-minute chart. It keeps one position at a time and uses four signal names: <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>. The settings below are the defaults this version ships with.</p>
+      <aside class="indicator-offer">
+        <p>The published script is <strong>Volume Profile Breakout</strong>.</p>
+        <a class="btn btn-indicator" href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Open Volume Profile Breakout on TradingView</a>
+      </aside>
+
+      <h3 id="profiles-and-shading">Profiles and shading</h3>
+      <ul>
+        <li><strong>Prior-sessions profile.</strong> 390 two-minute bars, which is 2 sessions. The profile is frozen at the open.</li>
+        <li><strong>Heavy nodes.</strong> The default node set. A row qualifies at 40% of the point of control (POC), and a node needs at least 2 rows.</li>
+        <li><strong>Developing profile.</strong> Minimum 20 bars, 25% minimum volume, and a node age of 15 bars.</li>
+        <li><strong>Shading.</strong> Red at 20% opacity, drawn full width across the node. It is display only and does not change the signals.</li>
+      </ul>
+
+      <h3 id="entries">Entries</h3>
+      <ul>
+        <li><strong>Touch.</strong> A non-repainting intrabar touch of the node edge, at <code>node edge ± 0.2 × prior-bar ATR(14)</code>.</li>
+        <li><strong>Session touch.</strong> At least 1 prior bar in the current session has to wick the node before a signal can print.</li>
+        <li><strong>One signal per node.</strong> At most 1 signal per node per direction. A close back inside the node re-arms that direction.</li>
+      </ul>
+
+      <h3 id="filters">Filters</h3>
+      <ul>
+        <li><strong>Prior close past the 9 SMA.</strong> Calls need <code>close[1] &gt; 9 SMA[1]</code>. Puts need <code>close[1] &lt; 9 SMA[1]</code>. A bar blocked by this filter does not spend the node and does not start the cooldown.</li>
+        <li><strong>Gap to the next node.</strong> At least 0.5%.</li>
+        <li><strong>Entries per day.</strong> At most 4.</li>
+        <li><strong>Daily ATR Rank.</strong> At least 40. The rank is the 14-day ATR as a percent of price, ranked over the last 252 trading days, on a 0–100 scale. A setting of 0 turns this filter off.</li>
+      </ul>
+
+      <h3 id="exit-rules">Exit rules (ER1–ER9)</h3>
+      <p>If more than one exit is true at the same time, the names are joined with a plus sign, such as <code>ER1+ER2</code>. The order is <strong>ER9, ER8, ER4, ER1/ER2/ER3, ER5, ER6, ER7</strong>. ER1, ER2, and ER3 share one step in that order.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rule</th>
+              <th scope="col">Exit</th>
+              <th scope="col">Fires on</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ER1</th>
+              <td>Next node take profit. Defaults to Heavy nodes, the same nodes the signals use. There is an option for All nodes.</td>
+              <td>Intrabar touch</td>
+            </tr>
+            <tr>
+              <th scope="row">ER2</th>
+              <td>1× prior-day Daily ATR(14) take profit. This is the fallback when no node is ahead.</td>
+              <td>Intrabar touch</td>
+            </tr>
+            <tr>
+              <th scope="row">ER3</th>
+              <td>3× chart ATR(14) take profit fallback.</td>
+              <td>Intrabar touch</td>
+            </tr>
+            <tr>
+              <th scope="row">ER4</th>
+              <td>1.5× chart ATR(14) stop loss.</td>
+              <td>Bar close</td>
+            </tr>
+            <tr>
+              <th scope="row">ER5</th>
+              <td>3 consecutive closes back inside the broken node.</td>
+              <td>Bar close</td>
+            </tr>
+            <tr>
+              <th scope="row">ER6</th>
+              <td>2 consecutive closes past the 20 SMA.</td>
+              <td>Bar close</td>
+            </tr>
+            <tr>
+              <th scope="row">ER7</th>
+              <td>Opposite breakout. The position exits even if the reverse entry is blocked by the 9 SMA filter.</td>
+              <td>Intrabar touch</td>
+            </tr>
+            <tr>
+              <th scope="row">ER8</th>
+              <td>End of session, 3:50 PM ET / 2:50 PM CT.</td>
+              <td>Bar close</td>
+            </tr>
+            <tr>
+              <th scope="row">ER9</th>
+              <td>Carried into a new session.</td>
+              <td>Bar close</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="alerts">Alerts</h3>
+      <p>The script has four alerts, one for each signal name: <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>. Set each alert’s Trigger to <code>Once Per Bar</code>. That timing is what lets an intrabar entry, and the ER1–ER3 take profits, send without waiting for the bar to close. The <a href="/trading/automation/">automation setup</a> shows how to paste a matching webhook URL under Notifications.</p>
+
+      <section class="support-block" aria-labelledby="support-title">
+        <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
+        <p class="support-note">If this helped you land a big win, and to help keep it free unlike paid subscriptions and Discord groups, support my family by leaving a tip here.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </section>
+
+      <aside class="disclaimer disclaimer-bottom" role="note">
+        <p><strong>This is a description of indicator settings, not a recommendation to trade any symbol or option.</strong> Options can lose 100% of the premium paid.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="support-label">Support my family by leaving a tip</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p><a href="https://michaelpalhidai.com">Michael Palhidai</a></p>
+        <p>© 2026 Laid Off Dad Ventures LLC</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
