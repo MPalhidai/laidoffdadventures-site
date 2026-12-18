@@ -7,7 +7,7 @@
   <meta name="description" content="A free guide to two TradingView indicators: Multi Timeframe Technical Levels, and Volume Profile Breakout with four webhook signals on a 2-minute chart.">
   <meta name="author" content="Michael Palhidai">
   <meta name="theme-color" content="#F6F0E6">
-  <link rel="canonical" href="https://laidoffdadventures.com/trading/indicators/">
+  <link rel="canonical" href="https://laidoffdadventures.com/trading/volume-profile-breakout/indicators/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Laid Off Dad Ventures">
   <meta property="og:title" content="Free Indicators with Webhooks v2.0">
   <meta property="og:description" content="Two free TradingView indicators: multi-timeframe levels, and a 2-minute volume-profile breakout with four webhook signals.">
-  <meta property="og:url" content="https://laidoffdadventures.com/trading/indicators/">
+  <meta property="og:url" content="https://laidoffdadventures.com/trading/volume-profile-breakout/indicators/">
   <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -44,11 +44,14 @@
 
   <main id="main" class="guide-main">
     <article class="article wrap">
-      <nav class="version-switch" aria-label="Guide version">
-        <a href="/trading/">v1.0 Manual Guide</a>
-        <a href="/trading/indicators/" aria-current="page">v2.0 Indicators</a>
-        <a href="/trading/automation/">v3.0 Automation Setup</a>
-      </nav>
+      <div class="guide-toolbar">
+        <a class="back-link" href="/trading/">← All Strategies</a>
+        <nav class="version-switch" aria-label="Guide version">
+          <a href="/trading/volume-profile-breakout/">v1.0 Manual Guide</a>
+          <a href="/trading/volume-profile-breakout/indicators/" aria-current="page">v2.0 Indicators</a>
+          <a href="/trading/volume-profile-breakout/automation/">v3.0 Automation Setup</a>
+        </nav>
+      </div>
       <p class="kicker"><span>Free guide</span><span>Version 2.0</span><span>December 18, 2026</span></p>
       <h1>Free indicators with webhooks</h1>
 
@@ -56,7 +59,7 @@
         <p><strong>This is not financial or investment advice.</strong> It is a description of indicator settings, not a recommendation to trade any symbol or option.</p>
       </aside>
 
-      <p class="lede">These are the two free TradingView indicators I publish, and the defaults they ship with. Multi Timeframe Technical Levels draws the moving averages and ATR levels. Volume Profile Breakout reads a 2-minute volume profile and can send four webhook signals. The hand-drawn version of the same method is the <a href="/trading/">manual guide</a>. Connecting the signals to a paper-trading bot is the <a href="/trading/automation/">automation setup</a>.</p>
+      <p class="lede">These are the two free TradingView indicators I publish, and the defaults they ship with. Multi Timeframe Technical Levels draws the moving averages and ATR levels. Volume Profile Breakout reads a 2-minute volume profile and can send four webhook signals. The hand-drawn version of the same method is the <a href="/trading/volume-profile-breakout/">manual guide</a>. Connecting the signals to a paper-trading bot is the <a href="/trading/volume-profile-breakout/automation/">automation setup</a>.</p>
 
       <nav class="toc" aria-label="On this page">
         <h2>On this page</h2>
@@ -177,7 +180,7 @@
       </div>
 
       <h3 id="alerts">Alerts</h3>
-      <p>The script has four alerts, one for each signal name: <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>. Set each alert’s Trigger to <code>Once Per Bar</code>. That timing is what lets an intrabar entry, and the ER1–ER3 take profits, send without waiting for the bar to close. The <a href="/trading/automation/">automation setup</a> shows how to paste a matching webhook URL under Notifications.</p>
+      <p>The script has four alerts, one for each signal name: <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>. Set each alert’s Trigger to <code>Once Per Bar</code>. That timing is what lets an intrabar entry, and the ER1–ER3 take profits, send without waiting for the bar to close. The <a href="/trading/volume-profile-breakout/automation/">automation setup</a> shows how to paste a matching webhook URL under Notifications.</p>
 
       <section class="support-block" aria-labelledby="support-title">
         <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>

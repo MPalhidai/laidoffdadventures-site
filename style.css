@@ -704,6 +704,78 @@ tbody th {
   color: #fffaf4;
 }
 
+.guide-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  margin: 0 0 1.4rem;
+}
+.guide-toolbar .version-switch { margin: 0; }
+.back-link {
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+.back-link:hover { color: var(--accent-dark); }
+
+.strategy-index h1 {
+  font-size: clamp(2rem, 5.5vw, 2.85rem);
+  font-weight: 700;
+  margin: 0 0 1.15rem;
+  letter-spacing: -0.02em;
+}
+.strategy-index .lede {
+  max-width: 42rem;
+  font-size: 1.16rem;
+}
+.strategy-index > h2 {
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+.strategy-feature {
+  background: var(--bg-elev);
+  border: 1px solid #e4c4ae;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem 1.15rem;
+  margin: 0 0 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.strategy-feature h2 {
+  margin: 0.15rem 0 0.65rem;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+}
+.strategy-feature h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.strategy-feature h2 a:hover { color: var(--accent-dark); }
+.strategy-feature .version-switch { margin: 0; }
+.strategy-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+}
+.strategy-tag {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+}
+.strategy-grid { margin: 0 0 0.5rem; }
+.strategy-grid .card p { flex: none; margin-bottom: 0.4rem; }
+.strategy-grid .card h3 { flex: 1; font-size: 1.25rem; }
+.strategy-index .support-block { margin-top: 1.75rem; }
+
 .article code {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 0.86em;
