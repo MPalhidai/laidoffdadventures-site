@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Automated Trading Guide — Laid Off Dad Ventures</title>
-  <meta name="description" content="A free index of automated trading strategies. Volume Profile Breakout is published. The other strategies are listed by name while their pages are still being written.">
+  <title>Automated Trading Strategies — Laid Off Dad Ventures</title>
+  <meta name="description" content="A free index of automated trading strategies. Nine write-ups are published, with Option Alpha historical backtest figures where they apply. The remaining strategies are listed by name.">
   <meta name="author" content="Michael Palhidai">
   <meta name="theme-color" content="#F6F0E6">
   <link rel="canonical" href="https://laidoffdadventures.com/trading/">
@@ -13,16 +13,16 @@
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Laid Off Dad Ventures">
-  <meta property="og:title" content="Automated Trading Guide">
-  <meta property="og:description" content="A free index of automated trading strategies. Volume Profile Breakout is the published guide.">
+  <meta property="og:title" content="Automated Trading Strategies">
+  <meta property="og:description" content="A free index of automated trading strategies. Nine write-ups are published; the rest are listed by name.">
   <meta property="og:url" content="https://laidoffdadventures.com/trading/">
   <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@Laid_Off_Dad">
-  <meta name="twitter:title" content="Automated Trading Guide">
-  <meta name="twitter:description" content="A free index of automated trading strategies. Volume Profile Breakout is the published guide.">
+  <meta name="twitter:title" content="Automated Trading Strategies">
+  <meta name="twitter:description" content="A free index of automated trading strategies. Nine write-ups are published; the rest are listed by name.">
   <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -37,105 +37,288 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/trading/" aria-current="page">Trading guide</a>
+        <a href="/trading/" aria-current="page">Strategies</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="guide-main">
     <div class="wrap strategy-index">
-      <p class="kicker"><span>Free guide</span><span>Strategy index</span></p>
-      <h1>Automated Trading Guide</h1>
+      <p class="kicker"><span>Free strategy</span><span>Strategy index</span></p>
+      <h1>Automated Trading Strategies</h1>
 
       <aside class="disclaimer" role="note">
-        <p><strong>This is not financial or investment advice.</strong> It is a list of strategy names, not a recommendation to trade any symbol or option.</p>
+        <p><strong>This is not financial or investment advice.</strong> It is a list of strategy names and historical backtest figures, not a recommendation to trade any symbol or option.</p>
       </aside>
 
-      <p class="lede">These are the automated strategies in the guide. Each name is paired with the contract it uses. Volume Profile Breakout is the one with a published write-up. The others are listed while their pages are still being written.</p>
+      <p class="lede">These are the automated strategies in this collection. Each name is paired with the contract it uses. Published write-ups are linked below. The others are listed while their pages are still being written.</p>
 
-      <article class="strategy-feature">
-        <p class="card-kicker">Live guide</p>
-        <h2><a href="/trading/volume-profile-breakout/">MP 00 — Volume Profile Breakout</a></h2>
-        <p class="strategy-tags"><span class="strategy-tag">QQQ 0 DTE</span></p>
-        <nav class="version-switch" aria-label="Volume Profile Breakout versions">
-          <a href="/trading/volume-profile-breakout/">v1.0 Manual Guide</a>
-          <a href="/trading/volume-profile-breakout/indicators/">v2.0 Indicators</a>
-          <a href="/trading/volume-profile-breakout/automation/">v3.0 Automation Setup</a>
-        </nav>
-      </article>
+      <h2 id="live-strategies">Live strategies</h2>
+      <p class="backtest-note">P/L, win rate, and profit factor figures come from Option Alpha historical backtests. They are not live account results and they are not guarantees.</p>
+      <div class="strategy-list">
+        <div class="strategy-row strategy-row-feature">
+          <div class="strategy-row-top">
+            <div class="strategy-row-main">
+              <p class="card-kicker">QQQ 0 DTE</p>
+              <h3><a href="/trading/volume-profile-breakout/">MP 00 — Volume Profile Breakout</a></h3>
+              <p class="strategy-row-note">Rule-based TradingView and Option Alpha setup. Option Alpha backtest stats do not apply to this strategy.</p>
+            </div>
+            <dl class="strategy-metrics">
+              <div>
+                <dt>Backtest</dt>
+                <dd>Not applicable</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Rule-based</dd>
+              </div>
+            </dl>
+            <a class="card-cta" href="/trading/volume-profile-breakout/">Read strategy →</a>
+          </div>
+          <nav class="version-switch" aria-label="Volume Profile Breakout versions">
+            <a href="/trading/volume-profile-breakout/">v1.0 Manual Guide</a>
+            <a href="/trading/volume-profile-breakout/indicators/">v2.0 Indicators</a>
+            <a href="/trading/volume-profile-breakout/automation/">v3.0 Automation Setup</a>
+          </nav>
+        </div>
+
+        <a class="strategy-row" href="/trading/sell-insurance/">
+          <div class="strategy-row-main">
+            <p class="card-kicker">XSP / SPX 40 DTE</p>
+            <h3>MP 01 — Sell Insurance</h3>
+            <p class="strategy-row-note">Index figures are Test B, SPX short put spread, 3Y.</p>
+          </div>
+          <dl class="strategy-metrics">
+            <div>
+              <dt>3Y P/L</dt>
+              <dd>$69,265</dd>
+            </div>
+            <div>
+              <dt>Win rate</dt>
+              <dd>100.0% (83W / 0L)</dd>
+            </div>
+            <div>
+              <dt>Profit factor</dt>
+              <dd>— (0 losses)</dd>
+            </div>
+          </dl>
+          <span class="card-cta">Read strategy →</span>
+        </a>
+
+        <a class="strategy-row" href="/trading/buy-cycle-dips/">
+          <div class="strategy-row-main">
+            <p class="card-kicker">XSP 30 DTE</p>
+            <h3>MP 02 — Buy Cycle Dips</h3>
+            <p class="strategy-row-note">Test A, XSP short put spread, 3Y, 30 DTE.</p>
+          </div>
+          <dl class="strategy-metrics">
+            <div>
+              <dt>3Y P/L</dt>
+              <dd>$16,980</dd>
+            </div>
+            <div>
+              <dt>Win rate</dt>
+              <dd>100.0% (4W / 0L)</dd>
+            </div>
+            <div>
+              <dt>Profit factor</dt>
+              <dd>— (0 losses)</dd>
+            </div>
+          </dl>
+          <span class="card-cta">Read strategy →</span>
+        </a>
+
+        <a class="strategy-row" href="/trading/weekly-atm-premium/">
+          <div class="strategy-row-main">
+            <p class="card-kicker">XSP · GLD · TLT · IBIT · 30 DTE</p>
+            <h3>MP 03 — Weekly ATM Premium</h3>
+            <p class="strategy-row-note">XSP is the primary asset. XSP backtest pending.</p>
+          </div>
+          <dl class="strategy-metrics">
+            <div>
+              <dt>Backtest</dt>
+              <dd>XSP pending</dd>
+            </div>
+            <div>
+              <dt>Primary</dt>
+              <dd>XSP</dd>
+            </div>
+          </dl>
+          <span class="card-cta">Read strategy →</span>
+        </a>
+
+        <a class="strategy-row" href="/trading/weekly-known-risk/">
+          <div class="strategy-row-main">
+            <p class="card-kicker">QQQ · GLD · TLT 90 DTE</p>
+            <h3>MP 04 — Weekly Known Risk Call</h3>
+            <p class="strategy-row-note">Attached backtest is Test A, GLD long call spread, 3Y.</p>
+          </div>
+          <dl class="strategy-metrics">
+            <div>
+              <dt>3Y P/L</dt>
+              <dd>$715,591</dd>
+            </div>
+            <div>
+              <dt>Win rate</dt>
+              <dd>55.7% (34W / 27L)</dd>
+            </div>
+            <div>
+              <dt>Profit factor</dt>
+              <dd>2.17</dd>
+            </div>
+          </dl>
+          <span class="card-cta">Read strategy →</span>
+        </a>
+
+        <a class="strategy-row" href="/trading/weekly-hedge/">
+          <div class="strategy-row-main">
+            <p class="card-kicker">SPX 30 DTE</p>
+            <h3>MP 05 — Weekly Hedge</h3>
+            <p class="strategy-row-note">Index figures are Combined / Test B, SPX short put spread, 1Y.</p>
+          </div>
+          <dl class="strategy-metrics">
+            <div>
+              <dt>1Y P/L</dt>
+              <dd>$19,010</dd>
+            </div>
+            <div>
+              <dt>Win rate</dt>
+              <dd>84.1% (37W / 7L)</dd>
+            </div>
+            <div>
+              <dt>Profit factor</dt>
+              <dd>5.88</dd>
+            </div>
+          </dl>
+          <span class="card-cta">Read strategy →</span>
+        </a>
+
+        <a class="strategy-row" href="/trading/weekly-pit/">
+          <div class="strategy-row-main">
+            <p class="card-kicker">XSP 30 DTE</p>
+            <h3>MP 06 — Weekly PIT</h3>
+            <p class="strategy-row-note">Test A, XSP iron condor, 5Y.</p>
+          </div>
+          <dl class="strategy-metrics">
+            <div>
+              <dt>5Y P/L</dt>
+              <dd>$7,344</dd>
+            </div>
+            <div>
+              <dt>Win rate</dt>
+              <dd>70.9% (56W / 23L)</dd>
+            </div>
+            <div>
+              <dt>Profit factor</dt>
+              <dd>1.51</dd>
+            </div>
+          </dl>
+          <span class="card-cta">Read strategy →</span>
+        </a>
+
+        <a class="strategy-row" href="/trading/highest-ror/">
+          <div class="strategy-row-main">
+            <p class="card-kicker">XSP 3 DTE</p>
+            <h3>Highest RoR</h3>
+            <p class="strategy-row-note">Index figures are Test B, XSP short put spread, 3Y, 3:45 PM.</p>
+          </div>
+          <dl class="strategy-metrics">
+            <div>
+              <dt>3Y P/L</dt>
+              <dd>$20,851</dd>
+            </div>
+            <div>
+              <dt>Win rate</dt>
+              <dd>70.6% (245W / 100L)</dd>
+            </div>
+            <div>
+              <dt>Profit factor</dt>
+              <dd>1.44</dd>
+            </div>
+          </dl>
+          <span class="card-cta">Read strategy →</span>
+        </a>
+
+        <a class="strategy-row" href="/trading/morning-bell/">
+          <div class="strategy-row-main">
+            <p class="card-kicker">SPX 0 DTE</p>
+            <h3>MP 08 — Morning Bell</h3>
+            <p class="strategy-row-note">Index figures are Test B, SPX iron condor, 3Y, 5% of capital.</p>
+          </div>
+          <dl class="strategy-metrics">
+            <div>
+              <dt>3Y P/L</dt>
+              <dd>$42,230</dd>
+            </div>
+            <div>
+              <dt>Win rate</dt>
+              <dd>75.2% (167W / 54L)</dd>
+            </div>
+            <div>
+              <dt>Profit factor</dt>
+              <dd>1.66</dd>
+            </div>
+          </dl>
+          <span class="card-cta">Read strategy →</span>
+        </a>
+      </div>
 
       <h2 id="coming-soon">Coming soon</h2>
-      <div class="card-grid strategy-grid">
-        <div class="card card-static">
-          <p class="card-kicker">SPX 40 DTE</p>
-          <h3>MP 01 — Sell Insurance</h3>
+      <div class="strategy-list">
+        <div class="strategy-row strategy-row-soon">
+          <div class="strategy-row-main">
+            <p class="card-kicker">SPY 0 DTE</p>
+            <h3>MP 07 — 10:00AM ORB</h3>
+          </div>
           <span class="card-cta">Coming soon</span>
         </div>
-        <div class="card card-static">
-          <p class="card-kicker">XSP 30 DTE</p>
-          <h3>MP 02 — Buy Cycle Dips</h3>
+        <div class="strategy-row strategy-row-soon">
+          <div class="strategy-row-main">
+            <p class="card-kicker">SPX 0 DTE</p>
+            <h3>OA 1 — Downside Hedge on Up Day</h3>
+          </div>
           <span class="card-cta">Coming soon</span>
         </div>
-        <div class="card card-static">
-          <p class="card-kicker">Hierarchy 30 DTE</p>
-          <h3>MP 03 — Weekly ATM Premium</h3>
+        <div class="strategy-row strategy-row-soon">
+          <div class="strategy-row-main">
+            <p class="card-kicker">SPX 0 DTE</p>
+            <h3>OA 2 — Sandwich</h3>
+          </div>
           <span class="card-cta">Coming soon</span>
         </div>
-        <div class="card card-static">
-          <p class="card-kicker">Hierarchy 90 DTE · Paper</p>
-          <h3>MP 04 — Weekly Known Risk</h3>
+        <div class="strategy-row strategy-row-soon">
+          <div class="strategy-row-main">
+            <p class="card-kicker">SPX 0 DTE</p>
+            <h3>OA 3 — Afternoon Paycheck</h3>
+          </div>
           <span class="card-cta">Coming soon</span>
         </div>
-        <div class="card card-static">
-          <p class="card-kicker">XSP 30 DTE</p>
-          <h3>MP 06 — Weekly PIT</h3>
+        <div class="strategy-row strategy-row-soon">
+          <div class="strategy-row-main">
+            <p class="card-kicker">SPX 0 DTE</p>
+            <h3>OA 4 — Flat Fly</h3>
+          </div>
           <span class="card-cta">Coming soon</span>
         </div>
-        <div class="card card-static">
-          <p class="card-kicker">SPY 0 DTE</p>
-          <h3>MP 07 — 10:00AM ORB</h3>
+        <div class="strategy-row strategy-row-soon">
+          <div class="strategy-row-main">
+            <p class="card-kicker">SPX 1 DTE</p>
+            <h3>OA 5 — Gamma Scalper</h3>
+          </div>
           <span class="card-cta">Coming soon</span>
         </div>
-        <div class="card card-static">
-          <p class="card-kicker">SPX 0 DTE</p>
-          <h3>MP 08 — Morning Bell</h3>
-          <span class="card-cta">Coming soon</span>
-        </div>
-        <div class="card card-static">
-          <p class="card-kicker">SPX 0 DTE</p>
-          <h3>OA 1 — Downside Hedge on Up Day</h3>
-          <span class="card-cta">Coming soon</span>
-        </div>
-        <div class="card card-static">
-          <p class="card-kicker">SPX 0 DTE</p>
-          <h3>OA 2 — Sandwich</h3>
-          <span class="card-cta">Coming soon</span>
-        </div>
-        <div class="card card-static">
-          <p class="card-kicker">SPX 0 DTE</p>
-          <h3>OA 3 — Afternoon Paycheck</h3>
-          <span class="card-cta">Coming soon</span>
-        </div>
-        <div class="card card-static">
-          <p class="card-kicker">SPX 0 DTE</p>
-          <h3>OA 4 — Flat Fly</h3>
-          <span class="card-cta">Coming soon</span>
-        </div>
-        <div class="card card-static">
-          <p class="card-kicker">SPX 1 DTE</p>
-          <h3>OA 5 — Gamma Scalper</h3>
-          <span class="card-cta">Coming soon</span>
-        </div>
-        <div class="card card-static">
-          <p class="card-kicker">GLD 1 DTE</p>
-          <h3>OA 6 — Overnight Asian Gold Bulls</h3>
+        <div class="strategy-row strategy-row-soon">
+          <div class="strategy-row-main">
+            <p class="card-kicker">GLD 1 DTE</p>
+            <h3>OA 6 — Overnight Asian Gold Bulls</h3>
+          </div>
           <span class="card-cta">Coming soon</span>
         </div>
       </div>
 
       <section class="support-block" aria-labelledby="support-title">
         <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -153,7 +336,7 @@
       </section>
 
       <aside class="disclaimer disclaimer-bottom" role="note">
-        <p><strong>This is a list of strategy names, not a recommendation to trade any symbol or option.</strong> Options can expire worthless.</p>
+        <p><strong>This is a list of strategy names and historical backtest figures, not a recommendation to trade any symbol or option.</strong> Options can expire worthless. Backtest results are not live account results and they are not guarantees.</p>
       </aside>
     </div>
   </main>
@@ -162,7 +345,7 @@
     <div class="wrap footer-grid">
       <div>
         <p class="support-label">Support my family by leaving a tip</p>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>

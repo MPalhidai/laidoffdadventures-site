@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Weekly Hedge — Laid Off Dad Ventures</title>
+  <meta name="description" content="A free strategy write-up of the Weekly Hedge: an SPX 30 DTE uneven long put condor meant to reduce beta-weighted delta, with the strike offsets and exit rules.">
+  <meta name="author" content="Michael Palhidai">
+  <meta name="theme-color" content="#F6F0E6">
+  <link rel="canonical" href="https://laidoffdadventures.com/trading/weekly-hedge/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Laid Off Dad Ventures">
+  <meta property="og:title" content="Weekly Hedge">
+  <meta property="og:description" content="A free write-up of the Weekly Hedge: an SPX 30 DTE uneven long put condor and its exit rules.">
+  <meta property="og:url" content="https://laidoffdadventures.com/trading/weekly-hedge/">
+  <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Laid_Off_Dad">
+  <meta name="twitter:title" content="Weekly Hedge">
+  <meta name="twitter:description" content="A free write-up of the Weekly Hedge: an SPX 30 DTE uneven long put condor and its exit rules.">
+  <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Laid Off Dad Ventures — home">
+        <img src="/images/logo.svg" width="36" height="36" alt="">
+        <span class="brand-name">Dadventures</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#projects">Projects</a>
+        <a href="/trading/">Strategies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="guide-main">
+    <article class="article wrap">
+      <div class="guide-toolbar">
+        <a class="back-link" href="/trading/">← All Strategies</a>
+      </div>
+      <p class="kicker"><span>Free strategy</span><span>MP 05</span><span>December 18, 2026</span></p>
+      <h1>Weekly Hedge</h1>
+
+      <aside class="disclaimer" role="note">
+        <p><strong>This is not financial or investment advice.</strong> It is a description of a method, not a recommendation to trade any symbol or option.</p>
+      </aside>
+
+      <p class="lede">Weekly Hedge adds a weekly SPX put structure meant to reduce the portfolio’s beta-weighted delta. The notes describe an uneven long put condor, also called a 4-4-1. This page describes the rules as written. It is not a recommendation to place the trade.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#theory">Theory</a></li>
+          <li><a href="#legs">The four legs</a></li>
+          <li><a href="#rules">Position rules</a></li>
+          <li><a href="#entry-and-exit">Entry and exit</a></li>
+          <li><a href="#backtest">Option Alpha backtest</a></li>
+          <li><a href="#notes">Notes</a></li>
+          <li><a href="#recap">Recap</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="theory">Theory</h2>
+      <p>The hedge is meant to reduce the portfolio’s beta-weighted delta. Direction is down. The notes say the trade should make money when price is above or equal to −5%. The structure is an uneven long put condor, or a 4-4-1.</p>
+      <p>A long put condor uses four put strikes. The two inner strikes are sold and the two outer strikes are bought. The position is built to do better if price falls into a band below the market, and to lose less, or stay closer to even, if price stays up. Exact profit and loss still depend on the credit or debit at entry, which this page does not invent.</p>
+
+      <h2 id="legs">The four legs</h2>
+      <p>Both pieces use SPX puts with 30 days to expiration. Offsets are measured from the SPX price at entry.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Piece</th>
+              <th scope="col">Long put</th>
+              <th scope="col">Short put</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Long put spread</td>
+              <td><strong>$25 under</strong> the SPX price</td>
+              <td><strong>$25 under</strong> that long put</td>
+            </tr>
+            <tr>
+              <td>Lower put spread</td>
+              <td><strong>$100 under</strong> the short put</td>
+              <td><strong>$300 under</strong> the SPX price</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Read from the top down, the four strikes sit about $25, $50, $300, and $400 under SPX. The nearer pair is a 25-point-wide long put spread. The farther pair is a 100-point-wide spread with the short put $300 under SPX. Together they make the uneven condor.</p>
+      <p>The source line for the lower piece says “long short spread.” The strikes in that line are a short put $300 under SPX and a long put $100 under that short put, which is the far wing of the condor.</p>
+
+      <h2 id="rules">Position rules</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rule</th>
+              <th scope="col">Setting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Underlying</td>
+              <td>SPX</td>
+            </tr>
+            <tr>
+              <td>Expiration</td>
+              <td>30 DTE</td>
+            </tr>
+            <tr>
+              <td>Direction</td>
+              <td>Down</td>
+            </tr>
+            <tr>
+              <td>Size</td>
+              <td>1 contract</td>
+            </tr>
+            <tr>
+              <td>Frequency</td>
+              <td>Weekly on Monday</td>
+            </tr>
+            <tr>
+              <td>Entry filter</td>
+              <td>None listed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="entry-and-exit">Entry and exit</h2>
+      <ol class="steps">
+        <li><strong>Open the four legs</strong> weekly on Monday, 30 days to expiration, one contract.</li>
+        <li><strong>Exit if price moves −3%</strong> from the entry reference.</li>
+        <li><strong>Or exit at 10 days to expiration.</strong></li>
+      </ol>
+      <h2 id="backtest">Option Alpha backtest</h2>
+      <p>These figures are from the public Option Alpha historical backtest linked in the source notes. They are not live account results and they are not guarantees. The written rules on this page describe an uneven SPX long put condor. The attached comparison tests an XSP long put and an SPX short put spread, then combines them with the rule “Only open Test A if Test B is open.” The combined result matches Test B. The notes still say the combined backtest needs adjustments.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Setup</th>
+              <th scope="col">Total P/L</th>
+              <th scope="col">Win rate</th>
+              <th scope="col">Profit factor</th>
+              <th scope="col">Max drawdown</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Test A</td>
+              <td>XSP long put, 5Y</td>
+              <td>-$1,812</td>
+              <td>21.4% (3W / 11L, 14 positions)</td>
+              <td>0.55</td>
+              <td>-$1,812</td>
+            </tr>
+            <tr>
+              <td>Test B</td>
+              <td>SPX short put spread, 1Y</td>
+              <td>$19,010</td>
+              <td>84.1% (37W / 7L, 44 positions)</td>
+              <td>5.88</td>
+              <td>-$1,670</td>
+            </tr>
+            <tr>
+              <td>Combined</td>
+              <td>Only open Test A if Test B is open</td>
+              <td>$19,010</td>
+              <td>84.1% (37W / 7L, 44 positions)</td>
+              <td>5.88</td>
+              <td>-$1,670</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-scroll-hint">On a narrow screen, swipe the table sideways to see every column.</p>
+      <p>The index row uses the Combined / Test B figures.</p>
+      <figure class="chart backtest">
+        <a href="/trading/assets/mp05-weekly-hedge-backtest.png" target="_blank" rel="noopener noreferrer">
+          <img src="/trading/assets/mp05-weekly-hedge-backtest.png" width="1920" height="1072" alt="Option Alpha historical backtest screenshot for Weekly Hedge, showing combined P/L of $19,010 and an 84.1% win rate.">
+        </a>
+        <figcaption><strong>Figure.</strong> Option Alpha historical backtest for Weekly Hedge, with combined results turned on. This is a historical simulation, not a live account result. Open the image for a larger view. <a href="https://app.optionalpha.com/backtests/compare/ZT21787072315085432681,ZT21787072374426628685?crules=%7B%22posLimit%22%3A8%2C%22posLimitDay%22%3A2%2C%22rules%22%3A%5B%7B%22type%22%3A%22state%22%2C%22test1%22%3A%22ZT21787072315085432681%22%2C%22test2%22%3A%22ZT21787072374426628685%22%2C%22state%22%3A%22open%22%2C%22text%22%3A%22Only%20open%20Test%20A%20if%20Test%20B%20is%20open%22%7D%5D%7D&amp;combine=1&amp;saved=BT4178707395243433111" target="_blank" rel="noopener noreferrer">Open the Option Alpha backtest</a></figcaption>
+      </figure>
+
+      <h2 id="notes">Notes</h2>
+      <div class="rule-box">
+        <h3>When the notes say to turn it off</h3>
+        <p>Turn the hedge off if the market is in full collapse. The notes also say to test making the legs percentages rather than dollar amounts.</p>
+      </div>
+
+      <h2 id="recap">Recap</h2>
+      <ul>
+        <li><strong>Idea.</strong> A weekly SPX put condor meant to reduce beta-weighted delta.</li>
+        <li><strong>Strikes.</strong> Long put $25 under SPX, short put $25 under that long, short put $300 under SPX, long put $100 under that short.</li>
+        <li><strong>Size.</strong> 1 contract, weekly on Monday, 30 DTE.</li>
+        <li><strong>Exit.</strong> If price moves −3%, or at 10 days to expiration.</li>
+      </ul>
+      <section class="support-block" aria-labelledby="support-title">
+        <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </section>
+
+      <aside class="disclaimer disclaimer-bottom" role="note">
+        <p><strong>This is a description of a method, not a recommendation to trade any symbol or option.</strong> Options can expire worthless, and a short spread can lose more than the credit received.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="support-label">Support my family by leaving a tip</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p><a href="https://michaelpalhidai.com">Michael Palhidai</a></p>
+        <p>© 2026 Laid Off Dad Ventures LLC</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

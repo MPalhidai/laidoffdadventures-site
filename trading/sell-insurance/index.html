@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sell Insurance — Laid Off Dad Ventures</title>
+  <meta name="description" content="A free strategy write-up of the Sell Insurance method: weekly 40 DTE short put spreads on XSP or SPX, the ADX filters, and the exit rules.">
+  <meta name="author" content="Michael Palhidai">
+  <meta name="theme-color" content="#F6F0E6">
+  <link rel="canonical" href="https://laidoffdadventures.com/trading/sell-insurance/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Laid Off Dad Ventures">
+  <meta property="og:title" content="Sell Insurance">
+  <meta property="og:description" content="A free write-up of the Sell Insurance method: weekly 40 DTE short put spreads, ADX filters, and exit rules.">
+  <meta property="og:url" content="https://laidoffdadventures.com/trading/sell-insurance/">
+  <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Laid_Off_Dad">
+  <meta name="twitter:title" content="Sell Insurance">
+  <meta name="twitter:description" content="A free write-up of the Sell Insurance method: weekly 40 DTE short put spreads, ADX filters, and exit rules.">
+  <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Laid Off Dad Ventures — home">
+        <img src="/images/logo.svg" width="36" height="36" alt="">
+        <span class="brand-name">Dadventures</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#projects">Projects</a>
+        <a href="/trading/">Strategies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="guide-main">
+    <article class="article wrap">
+      <div class="guide-toolbar">
+        <a class="back-link" href="/trading/">← All Strategies</a>
+      </div>
+      <p class="kicker"><span>Free strategy</span><span>MP 01</span><span>December 18, 2026</span></p>
+      <h1>Sell Insurance</h1>
+
+      <aside class="disclaimer" role="note">
+        <p><strong>This is not financial or investment advice.</strong> It is a description of a method, not a recommendation to trade any symbol or option.</p>
+      </aside>
+
+      <p class="lede">Sell Insurance is a weekly short put spread. The idea is to collect premium while the market is in an uptrend, with a structure that can still work if price is slightly down to up. This page describes the rules as written. It is not a recommendation to place the trade.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#theory">Theory</a></li>
+          <li><a href="#two-versions">Two versions of the spread</a></li>
+          <li><a href="#rules">Position rules</a></li>
+          <li><a href="#entry-and-exit">Entry and exit</a></li>
+          <li><a href="#backtest">Option Alpha backtest</a></li>
+          <li><a href="#notes">Notes</a></li>
+          <li><a href="#recap">Recap</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="theory">Theory</h2>
+      <p>The method sells insurance while the market is in an uptrend. Direction is slightly down to up: the short put spread is built to keep the credit if price holds, drifts a little lower, or rises.</p>
+      <p>A short put spread sells a put closer to the money and buys a further put as protection. The bought put caps the risk. The most the position can make is the credit received. The most it can lose is the width of the spread minus that credit.</p>
+
+      <h2 id="two-versions">Two versions of the spread</h2>
+      <p>The notes describe two ways to build the same idea. Each version has its own entry filter.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Version</th>
+              <th scope="col">Contract</th>
+              <th scope="col">Strikes</th>
+              <th scope="col">Entry filter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>XSP 40 DTE short put spread</td>
+              <td>Short put near <strong>−0.45 delta</strong>, long put near <strong>−0.20 delta</strong></td>
+              <td>ADX &gt; 21</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>SPX 40 DTE short put spread</td>
+              <td>Short put <strong>3.5% below</strong> the underlying; long put <strong>1% below</strong> the short put</td>
+              <td>ADX &gt; 16</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>DTE means days to expiration. Delta is the option’s sensitivity to a move in the underlying. ADX is Average Directional Index, a trend-strength reading. A higher ADX means the trend is stronger, not that the trend is up.</p>
+
+      <h2 id="rules">Position rules</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Rule</th>
+              <th scope="col">Setting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Direction</td>
+              <td>Slightly down to up</td>
+            </tr>
+            <tr>
+              <td>Size</td>
+              <td>5% of available capital</td>
+            </tr>
+            <tr>
+              <td>Frequency</td>
+              <td>Weekly, Monday at 9:45 AM</td>
+            </tr>
+            <tr>
+              <td>Expiration</td>
+              <td>40 DTE</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="entry-and-exit">Entry and exit</h2>
+      <ol class="steps">
+        <li><strong>Check the version.</strong> Use the XSP delta version only if ADX is above 21. Use the SPX percentage version only if ADX is above 16.</li>
+        <li><strong>Open the spread.</strong> Sell the nearer put and buy the further put, 40 days to expiration, on Monday at 9:45 AM.</li>
+        <li><strong>Take profit at Fibonacci levels</strong> if the fill is within $5 of those levels.</li>
+        <li><strong>Otherwise allow the spread to expire.</strong> The notes do not add a separate stop beyond the long put that already caps the spread.</li>
+      </ol>
+      <p>The source notes say “fib levels” and do not name which Fibonacci ratios to use. This page leaves that unspecified rather than inventing levels.</p>
+      <h2 id="backtest">Option Alpha backtest</h2>
+      <p>These figures are from the public Option Alpha historical backtest linked in the source notes. They are not live account results and they are not guarantees. The screenshot shows Test A and Test B side by side.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Setup</th>
+              <th scope="col">Total P/L</th>
+              <th scope="col">Win rate</th>
+              <th scope="col">Profit factor</th>
+              <th scope="col">Max drawdown</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Test A</td>
+              <td>XSP short put spread, 3Y, 40 DTE</td>
+              <td>$71,471</td>
+              <td>89.6% (60W / 7L, 67 positions)</td>
+              <td>5.56</td>
+              <td>-$8,680</td>
+            </tr>
+            <tr>
+              <td>Test B</td>
+              <td>SPX short put spread, 3Y, 40 DTE</td>
+              <td>$69,265</td>
+              <td>100.0% (83W / 0L, 83 positions)</td>
+              <td>0 (no losses)</td>
+              <td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-scroll-hint">On a narrow screen, swipe the table sideways to see every column.</p>
+      <p>Option Alpha shows a profit factor of 0 on Test B because that test had no losing positions. The index row uses the Test B figures.</p>
+      <figure class="chart backtest">
+        <a href="/trading/assets/mp01-sell-insurance-backtest.png" target="_blank" rel="noopener noreferrer">
+          <img src="/trading/assets/mp01-sell-insurance-backtest.png" width="1920" height="1072" alt="Option Alpha historical backtest screenshot for Sell Insurance, showing Test A and Test B equity curves and summary stats.">
+        </a>
+        <figcaption><strong>Figure.</strong> Option Alpha historical backtest for Sell Insurance. This is a historical simulation, not a live account result. Open the image for a larger view. <a href="https://app.optionalpha.com/backtests/compare/ZT5178699052014017116,ZT21787338055633791606?saved=BT717869890913366342" target="_blank" rel="noopener noreferrer">Open the Option Alpha backtest</a></figcaption>
+      </figure>
+
+      <h2 id="notes">Notes</h2>
+      <div class="rule-box">
+        <h3>When the notes say to turn it off</h3>
+        <p>Turn the method off in quadrant 4 of the business cycle, the recession phase.</p>
+      </div>
+
+      <h2 id="recap">Recap</h2>
+      <ul>
+        <li><strong>Idea.</strong> Sell a 40 DTE put spread while the market is trending, and keep the credit if price is slightly down to up.</li>
+        <li><strong>Two builds.</strong> XSP by delta, with ADX above 21. SPX by percentage, with ADX above 16.</li>
+        <li><strong>Cadence.</strong> Weekly on Monday at 9:45 AM, sized at 5% of available capital.</li>
+        <li><strong>Exit.</strong> Take profit at Fibonacci levels if within $5, or allow the spread to expire.</li>
+      </ul>
+      <section class="support-block" aria-labelledby="support-title">
+        <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </section>
+
+      <aside class="disclaimer disclaimer-bottom" role="note">
+        <p><strong>This is a description of a method, not a recommendation to trade any symbol or option.</strong> Options can expire worthless, and a short spread can lose more than the credit received.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="support-label">Support my family by leaving a tip</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
+        <div class="support-actions">
+          <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Money
+          </a>
+          <a class="btn btn-venmo" href="https://venmo.com/u/LaidOffDad" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 3.4c.8 1.3 1.2 2.7 1.2 4.3 0 5.4-4.6 12.4-8.3 16.3H6.15L3.5 3.96l6.22-.66 1.42 14.3c2.05-3.33 4.57-8.56 4.57-12.14 0-1.24-.22-2.08-.55-2.78L19.5 3.4z"/></svg>
+            Venmo
+          </a>
+          <a class="btn btn-card" href="https://buy.stripe.com/4gMfZ9276eVvgG2ck7bfO00" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Tip by Card
+          </a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p><a href="https://michaelpalhidai.com">Michael Palhidai</a></p>
+        <p>© 2026 Laid Off Dad Ventures LLC</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
