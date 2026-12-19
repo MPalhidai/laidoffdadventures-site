@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sell Insurance — Laid Off Dad Ventures</title>
-  <meta name="description" content="A free guide to the Sell Insurance method: weekly 40 DTE short put spreads on XSP or SPX, the ADX filters, and the exit rules.">
+  <meta name="description" content="A free strategy write-up of the Sell Insurance method: weekly 40 DTE short put spreads on XSP or SPX, the ADX filters, and the exit rules.">
   <meta name="author" content="Michael Palhidai">
   <meta name="theme-color" content="#F6F0E6">
   <link rel="canonical" href="https://laidoffdadventures.com/trading/sell-insurance/">
@@ -37,7 +37,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/trading/">Trading guide</a>
+        <a href="/trading/">Strategies</a>
       </nav>
     </div>
   </header>
@@ -47,7 +47,7 @@
       <div class="guide-toolbar">
         <a class="back-link" href="/trading/">← All Strategies</a>
       </div>
-      <p class="kicker"><span>Free guide</span><span>MP 01</span><span>December 18, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>MP 01</span><span>December 18, 2026</span></p>
       <h1>Sell Insurance</h1>
 
       <aside class="disclaimer" role="note">
@@ -63,6 +63,7 @@
           <li><a href="#two-versions">Two versions of the spread</a></li>
           <li><a href="#rules">Position rules</a></li>
           <li><a href="#entry-and-exit">Entry and exit</a></li>
+          <li><a href="#backtest">Option Alpha backtest</a></li>
           <li><a href="#notes">Notes</a></li>
           <li><a href="#recap">Recap</a></li>
         </ol>
@@ -140,7 +141,48 @@
         <li><strong>Otherwise allow the spread to expire.</strong> The notes do not add a separate stop beyond the long put that already caps the spread.</li>
       </ol>
       <p>The source notes say “fib levels” and do not name which Fibonacci ratios to use. This page leaves that unspecified rather than inventing levels.</p>
-      <p>A public Option Alpha backtest for this method is linked here: <a href="https://app.optionalpha.com/backtests/compare/ZT5178699052014017116,ZT21787338055633791606?saved=BT717869890913366342" target="_blank" rel="noopener noreferrer">Sell Insurance backtest comparison</a>. Backtests are historical illustrations, not a forecast.</p>
+      <h2 id="backtest">Option Alpha backtest</h2>
+      <p>These figures are from the public Option Alpha historical backtest linked in the source notes. They are not live account results and they are not guarantees. The screenshot shows Test A and Test B side by side.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Setup</th>
+              <th scope="col">Total P/L</th>
+              <th scope="col">Win rate</th>
+              <th scope="col">Profit factor</th>
+              <th scope="col">Max drawdown</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Test A</td>
+              <td>XSP short put spread, 3Y, 40 DTE</td>
+              <td>$71,471</td>
+              <td>89.6% (60W / 7L, 67 positions)</td>
+              <td>5.56</td>
+              <td>-$8,680</td>
+            </tr>
+            <tr>
+              <td>Test B</td>
+              <td>SPX short put spread, 3Y, 40 DTE</td>
+              <td>$69,265</td>
+              <td>100.0% (83W / 0L, 83 positions)</td>
+              <td>0 (no losses)</td>
+              <td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-scroll-hint">On a narrow screen, swipe the table sideways to see every column.</p>
+      <p>Option Alpha shows a profit factor of 0 on Test B because that test had no losing positions. The index row uses the Test B figures.</p>
+      <figure class="chart backtest">
+        <a href="/trading/assets/mp01-sell-insurance-backtest.png" target="_blank" rel="noopener noreferrer">
+          <img src="/trading/assets/mp01-sell-insurance-backtest.png" width="1920" height="1072" alt="Option Alpha historical backtest screenshot for Sell Insurance, showing Test A and Test B equity curves and summary stats.">
+        </a>
+        <figcaption><strong>Figure.</strong> Option Alpha historical backtest for Sell Insurance. This is a historical simulation, not a live account result. Open the image for a larger view. <a href="https://app.optionalpha.com/backtests/compare/ZT5178699052014017116,ZT21787338055633791606?saved=BT717869890913366342" target="_blank" rel="noopener noreferrer">Open the Option Alpha backtest</a></figcaption>
+      </figure>
 
       <h2 id="notes">Notes</h2>
       <div class="rule-box">
@@ -157,7 +199,7 @@
       </ul>
       <section class="support-block" aria-labelledby="support-title">
         <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -184,7 +226,7 @@
     <div class="wrap footer-grid">
       <div>
         <p class="support-label">Support my family by leaving a tip</p>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>

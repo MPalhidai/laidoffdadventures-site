@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Highest RoR — Laid Off Dad Ventures</title>
-  <meta name="description" content="A free guide to Highest RoR: a daily XSP 3 DTE short put spread with −0.35 short and −0.26 long puts, plus the ADX and 20-day EMA filters.">
+  <meta name="description" content="A free strategy write-up of Highest RoR: a daily XSP 3 DTE short put spread with −0.35 short and −0.26 long puts, plus the ADX and 20-day EMA filters.">
   <meta name="author" content="Michael Palhidai">
   <meta name="theme-color" content="#F6F0E6">
   <link rel="canonical" href="https://laidoffdadventures.com/trading/highest-ror/">
@@ -37,7 +37,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/trading/">Trading guide</a>
+        <a href="/trading/">Strategies</a>
       </nav>
     </div>
   </header>
@@ -47,7 +47,7 @@
       <div class="guide-toolbar">
         <a class="back-link" href="/trading/">← All Strategies</a>
       </div>
-      <p class="kicker"><span>Free guide</span><span>XSP 3 DTE</span><span>December 18, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>XSP 3 DTE</span><span>December 18, 2026</span></p>
       <h1>Highest RoR</h1>
 
       <aside class="disclaimer" role="note">
@@ -62,6 +62,7 @@
           <li><a href="#theory">Theory</a></li>
           <li><a href="#position">The position</a></li>
           <li><a href="#entry-and-exit">Entry and exit</a></li>
+          <li><a href="#backtest">Option Alpha backtest</a></li>
           <li><a href="#notes">Notes</a></li>
           <li><a href="#recap">Recap</a></li>
         </ol>
@@ -113,7 +114,47 @@
         <li><strong>Take profit at Fibonacci levels</strong> if the fill is within $5 of those levels, or allow the spread to expire.</li>
       </ol>
       <p>The source notes say “fib levels” and do not name which Fibonacci ratios to use.</p>
-      <p>A public Option Alpha backtest for this method is linked here: <a href="https://app.optionalpha.com/backtests/compare/ZT5178716498303328470,ZT5178716515614749171?saved=BT717871657122920008" target="_blank" rel="noopener noreferrer">Highest RoR backtest comparison</a>. Backtests are historical illustrations, not a forecast.</p>
+      <h2 id="backtest">Option Alpha backtest</h2>
+      <p>These figures are from the public Option Alpha historical backtest linked in the source notes. They are not live account results and they are not guarantees. The screenshot compares a 9:45 AM test and a 3:45 PM test. The index row uses Test B.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Setup</th>
+              <th scope="col">Total P/L</th>
+              <th scope="col">Win rate</th>
+              <th scope="col">Profit factor</th>
+              <th scope="col">Max drawdown</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Test A</td>
+              <td>XSP short put spread, 3Y, 9:45 AM</td>
+              <td>$18,913</td>
+              <td>78.0% (305W / 86L, 391 positions)</td>
+              <td>1.22</td>
+              <td>-$19,573</td>
+            </tr>
+            <tr>
+              <td>Test B</td>
+              <td>XSP short put spread, 3Y, 3:45 PM</td>
+              <td>$20,851</td>
+              <td>70.6% (245W / 100L, 347 positions)</td>
+              <td>1.44</td>
+              <td>-$5,877</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-scroll-hint">On a narrow screen, swipe the table sideways to see every column.</p>
+      <figure class="chart backtest">
+        <a href="/trading/assets/highest-ror-backtest.png" target="_blank" rel="noopener noreferrer">
+          <img src="/trading/assets/highest-ror-backtest.png" width="1920" height="1072" alt="Option Alpha historical backtest screenshot for Highest RoR, comparing the 9:45 AM and 3:45 PM tests.">
+        </a>
+        <figcaption><strong>Figure.</strong> Option Alpha historical backtest for Highest RoR. This is a historical simulation, not a live account result. Open the image for a larger view. <a href="https://app.optionalpha.com/backtests/compare/ZT5178716498303328470,ZT5178716515614749171?saved=BT717871657122920008" target="_blank" rel="noopener noreferrer">Open the Option Alpha backtest</a></figcaption>
+      </figure>
 
       <h2 id="notes">Notes</h2>
       <div class="rule-box">
@@ -130,7 +171,7 @@
       </ul>
       <section class="support-block" aria-labelledby="support-title">
         <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -157,7 +198,7 @@
     <div class="wrap footer-grid">
       <div>
         <p class="support-label">Support my family by leaving a tip</p>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>

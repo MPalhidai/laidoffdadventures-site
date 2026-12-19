@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Weekly ATM Premium — Laid Off Dad Ventures</title>
-  <meta name="description" content="A free guide to Weekly ATM Premium: a weekly XSP 30 DTE short put spread with a −0.70 short put, a −0.30 long put, and an ADX filter.">
+  <meta name="description" content="A free strategy write-up of Weekly ATM Premium: a weekly 30 DTE short put spread on an uncorrelated hierarchy of XSP, GLD, TLT, and IBIT, with XSP as the primary asset.">
   <meta name="author" content="Michael Palhidai">
   <meta name="theme-color" content="#F6F0E6">
   <link rel="canonical" href="https://laidoffdadventures.com/trading/weekly-atm-premium/">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Laid Off Dad Ventures">
   <meta property="og:title" content="Weekly ATM Premium">
-  <meta property="og:description" content="A free write-up of Weekly ATM Premium: a weekly XSP 30 DTE short put spread with an ADX filter.">
+  <meta property="og:description" content="A free write-up of Weekly ATM Premium: a weekly 30 DTE short put spread on XSP, GLD, TLT, and IBIT, with XSP first.">
   <meta property="og:url" content="https://laidoffdadventures.com/trading/weekly-atm-premium/">
   <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@Laid_Off_Dad">
   <meta name="twitter:title" content="Weekly ATM Premium">
-  <meta name="twitter:description" content="A free write-up of Weekly ATM Premium: a weekly XSP 30 DTE short put spread with an ADX filter.">
+  <meta name="twitter:description" content="A free write-up of Weekly ATM Premium: a weekly 30 DTE short put spread on XSP, GLD, TLT, and IBIT, with XSP first.">
   <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -37,7 +37,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/trading/">Trading guide</a>
+        <a href="/trading/">Strategies</a>
       </nav>
     </div>
   </header>
@@ -47,14 +47,14 @@
       <div class="guide-toolbar">
         <a class="back-link" href="/trading/">← All Strategies</a>
       </div>
-      <p class="kicker"><span>Free guide</span><span>MP 03</span><span>December 18, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>MP 03</span><span>December 18, 2026</span></p>
       <h1>Weekly ATM Premium</h1>
 
       <aside class="disclaimer" role="note">
         <p><strong>This is not financial or investment advice.</strong> It is a description of a method, not a recommendation to trade any symbol or option.</p>
       </aside>
 
-      <p class="lede">Weekly ATM Premium Collector sells a weekly XSP put spread with the short put close to the money. The idea is to collect premium in an uptrend, on the bet that the market continues higher. This page describes the rules as written. It is not a recommendation to place the trade.</p>
+      <p class="lede">Weekly ATM Premium Collector sells a weekly put spread with the short put close to the money. It uses a hierarchy of uncorrelated assets, in order: <strong>XSP</strong>, GLD, TLT, and IBIT. XSP is the primary asset. The idea is to collect premium in an uptrend, on the bet that the market continues higher. This page describes the rules as written. It is not a recommendation to place the trade.</p>
 
       <nav class="toc" aria-label="On this page">
         <h2>On this page</h2>
@@ -62,6 +62,7 @@
           <li><a href="#theory">Theory</a></li>
           <li><a href="#position">The position</a></li>
           <li><a href="#entry-and-exit">Entry and exit</a></li>
+          <li><a href="#backtest">Option Alpha backtest</a></li>
           <li><a href="#notes">Notes</a></li>
           <li><a href="#recap">Recap</a></li>
         </ol>
@@ -82,8 +83,12 @@
           </thead>
           <tbody>
             <tr>
+              <td>Asset hierarchy</td>
+              <td><strong>XSP</strong> first, then GLD, TLT, and IBIT</td>
+            </tr>
+            <tr>
               <td>Contract</td>
-              <td>XSP 30 DTE short put spread</td>
+              <td>30 DTE short put spread</td>
             </tr>
             <tr>
               <td>Strikes</td>
@@ -104,16 +109,17 @@
           </tbody>
         </table>
       </div>
-      <p>The strike pair matches Buy Cycle Dips. The difference is the setup: this method is weekly and uses an ADX trend filter, while Buy Cycle Dips waits for a dip under the 50-day EMA and uses a larger size.</p>
+      <p>XSP is the primary market. GLD, TLT, and IBIT follow in that order as uncorrelated alternatives. The strike pair matches Buy Cycle Dips. The difference is the setup: this method is weekly and uses an ADX trend filter, while Buy Cycle Dips waits for a dip under the 50-day EMA and uses a larger size.</p>
 
       <h2 id="entry-and-exit">Entry and exit</h2>
       <ol class="steps">
         <li><strong>Check trend strength.</strong> Enter only if ADX is above 21.</li>
-        <li><strong>Open the weekly spread.</strong> Sell the −0.70 put and buy the −0.30 put, 30 days to expiration.</li>
+        <li><strong>Open the weekly spread</strong> on the first asset in the hierarchy that fits, starting with XSP. Sell the −0.70 put and buy the −0.30 put, 30 days to expiration.</li>
         <li><strong>Take profit at Fibonacci levels</strong> if the fill is within $5 of those levels, or allow the spread to expire.</li>
       </ol>
       <p>The source notes say “fib levels” and do not name which Fibonacci ratios to use.</p>
-      <p>A public Option Alpha backtest for this method is linked here: <a href="https://app.optionalpha.com/backtests/compare/ZT5178699623818138524?saved=BT517869964270913671" target="_blank" rel="noopener noreferrer">Weekly ATM Premium backtest</a>. Backtests are historical illustrations, not a forecast.</p>
+      <h2 id="backtest">Option Alpha backtest</h2>
+      <p>XSP backtest pending. The source notes linked a saved Option Alpha test, but that saved test is not the XSP result this page is meant to highlight. No backtest P/L, win rate, profit factor, or screenshot is shown here until the XSP backtest link is added. Any later figures will be historical backtest results, not live account results and not guarantees.</p>
 
       <h2 id="notes">Notes</h2>
       <div class="rule-box">
@@ -123,14 +129,14 @@
 
       <h2 id="recap">Recap</h2>
       <ul>
-        <li><strong>Idea.</strong> Sell a weekly near-the-money XSP put spread in an uptrend.</li>
+        <li><strong>Idea.</strong> Sell a weekly near-the-money put spread in an uptrend, starting with XSP and then GLD, TLT, and IBIT.</li>
         <li><strong>Filter.</strong> ADX above 21.</li>
         <li><strong>Size.</strong> 2.5% of available capital.</li>
         <li><strong>Exit.</strong> Take profit at Fibonacci levels if within $5, or allow expiration.</li>
       </ul>
       <section class="support-block" aria-labelledby="support-title">
         <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -157,7 +163,7 @@
     <div class="wrap footer-grid">
       <div>
         <p class="support-label">Support my family by leaving a tip</p>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>

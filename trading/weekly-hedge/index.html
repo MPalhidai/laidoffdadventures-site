@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Weekly Hedge — Laid Off Dad Ventures</title>
-  <meta name="description" content="A free guide to the Weekly Hedge: an SPX 30 DTE uneven long put condor meant to reduce beta-weighted delta, with the strike offsets and exit rules.">
+  <meta name="description" content="A free strategy write-up of the Weekly Hedge: an SPX 30 DTE uneven long put condor meant to reduce beta-weighted delta, with the strike offsets and exit rules.">
   <meta name="author" content="Michael Palhidai">
   <meta name="theme-color" content="#F6F0E6">
   <link rel="canonical" href="https://laidoffdadventures.com/trading/weekly-hedge/">
@@ -37,7 +37,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/trading/">Trading guide</a>
+        <a href="/trading/">Strategies</a>
       </nav>
     </div>
   </header>
@@ -47,7 +47,7 @@
       <div class="guide-toolbar">
         <a class="back-link" href="/trading/">← All Strategies</a>
       </div>
-      <p class="kicker"><span>Free guide</span><span>MP 05</span><span>December 18, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>MP 05</span><span>December 18, 2026</span></p>
       <h1>Weekly Hedge</h1>
 
       <aside class="disclaimer" role="note">
@@ -63,6 +63,7 @@
           <li><a href="#legs">The four legs</a></li>
           <li><a href="#rules">Position rules</a></li>
           <li><a href="#entry-and-exit">Entry and exit</a></li>
+          <li><a href="#backtest">Option Alpha backtest</a></li>
           <li><a href="#notes">Notes</a></li>
           <li><a href="#recap">Recap</a></li>
         </ol>
@@ -144,7 +145,56 @@
         <li><strong>Exit if price moves −3%</strong> from the entry reference.</li>
         <li><strong>Or exit at 10 days to expiration.</strong></li>
       </ol>
-      <p>The notes say the combined backtest still needs adjustments. No finished public backtest result is published here.</p>
+      <h2 id="backtest">Option Alpha backtest</h2>
+      <p>These figures are from the public Option Alpha historical backtest linked in the source notes. They are not live account results and they are not guarantees. The written rules on this page describe an uneven SPX long put condor. The attached comparison tests an XSP long put and an SPX short put spread, then combines them with the rule “Only open Test A if Test B is open.” The combined result matches Test B. The notes still say the combined backtest needs adjustments.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Setup</th>
+              <th scope="col">Total P/L</th>
+              <th scope="col">Win rate</th>
+              <th scope="col">Profit factor</th>
+              <th scope="col">Max drawdown</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Test A</td>
+              <td>XSP long put, 5Y</td>
+              <td>-$1,812</td>
+              <td>21.4% (3W / 11L, 14 positions)</td>
+              <td>0.55</td>
+              <td>-$1,812</td>
+            </tr>
+            <tr>
+              <td>Test B</td>
+              <td>SPX short put spread, 1Y</td>
+              <td>$19,010</td>
+              <td>84.1% (37W / 7L, 44 positions)</td>
+              <td>5.88</td>
+              <td>-$1,670</td>
+            </tr>
+            <tr>
+              <td>Combined</td>
+              <td>Only open Test A if Test B is open</td>
+              <td>$19,010</td>
+              <td>84.1% (37W / 7L, 44 positions)</td>
+              <td>5.88</td>
+              <td>-$1,670</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-scroll-hint">On a narrow screen, swipe the table sideways to see every column.</p>
+      <p>The index row uses the Combined / Test B figures.</p>
+      <figure class="chart backtest">
+        <a href="/trading/assets/mp05-weekly-hedge-backtest.png" target="_blank" rel="noopener noreferrer">
+          <img src="/trading/assets/mp05-weekly-hedge-backtest.png" width="1920" height="1072" alt="Option Alpha historical backtest screenshot for Weekly Hedge, showing combined P/L of $19,010 and an 84.1% win rate.">
+        </a>
+        <figcaption><strong>Figure.</strong> Option Alpha historical backtest for Weekly Hedge, with combined results turned on. This is a historical simulation, not a live account result. Open the image for a larger view. <a href="https://app.optionalpha.com/backtests/compare/ZT21787072315085432681,ZT21787072374426628685?crules=%7B%22posLimit%22%3A8%2C%22posLimitDay%22%3A2%2C%22rules%22%3A%5B%7B%22type%22%3A%22state%22%2C%22test1%22%3A%22ZT21787072315085432681%22%2C%22test2%22%3A%22ZT21787072374426628685%22%2C%22state%22%3A%22open%22%2C%22text%22%3A%22Only%20open%20Test%20A%20if%20Test%20B%20is%20open%22%7D%5D%7D&amp;combine=1&amp;saved=BT4178707395243433111" target="_blank" rel="noopener noreferrer">Open the Option Alpha backtest</a></figcaption>
+      </figure>
 
       <h2 id="notes">Notes</h2>
       <div class="rule-box">
@@ -161,7 +211,7 @@
       </ul>
       <section class="support-block" aria-labelledby="support-title">
         <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -188,7 +238,7 @@
     <div class="wrap footer-grid">
       <div>
         <p class="support-label">Support my family by leaving a tip</p>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
