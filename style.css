@@ -758,7 +758,7 @@ tbody th {
   margin: 0 0 1.25rem;
 }
 .strategy-intro {
-  margin: 0 0 1rem;
+  margin: 0 0 1.6rem;
   background: var(--bg-elev);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -792,37 +792,19 @@ tbody th {
   line-height: 1.5;
 }
 .bwd-summary {
-  margin: 0 0 1.6rem;
+  margin: 0 0 1rem;
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
-  padding: 1.05rem 1.2rem 1.1rem;
-}
-.bwd-summary h2 {
-  margin: 0 0 0.45rem;
-  font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.35;
-  color: var(--accent-dark);
-}
-.bwd-summary-line {
-  margin: 0 0 0.55rem;
+  padding: 0.62rem 1rem;
   color: var(--ink);
-  font-size: 1.02rem;
-  line-height: 1.5;
+  font-size: 0.98rem;
+  line-height: 1.45;
 }
-.bwd-summary-line strong {
+.bwd-summary strong {
   color: var(--accent-dark);
   font-weight: 700;
-}
-.bwd-summary-note {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.88rem;
-  line-height: 1.45;
 }
 .strategy-index > h2 {
   margin: 0.4rem 0 1rem;
