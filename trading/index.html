@@ -53,9 +53,22 @@
 
       <p class="lede">These are the automated strategies in this collection. Each name is paired with the contract it uses. Published write-ups are linked below. The others are listed while their pages are still being written.</p>
 
+      <section class="strategy-intro" aria-label="How these strategies are framed">
+        <div class="strategy-intro-grid">
+          <article class="strategy-intro-item">
+            <h2>Why options</h2>
+            <p>Options let you build strategies for all three market directions—up, down, and sideways—using less capital than buying shares outright, with leverage and defined risk.</p>
+          </article>
+          <article class="strategy-intro-item">
+            <h2>Portfolio goals</h2>
+            <p>Run complementary automated strategies across different timeframes and market directions to harvest mechanical options repricing. On 0DTE, long options aim to capture gamma repricing and convexity on fast moves. On longer DTEs, premium-selling strategies aim to keep beta-weighted delta at zero across the portfolio to harvest theta indifferent to market direction or asset.</p>
+          </article>
+        </div>
+      </section>
+
       <section class="bwd-summary" aria-labelledby="bwd-summary-title">
-        <h2 id="bwd-summary-title">Estimated SPY BWD (per 1 contract at entry)</h2>
-        <p class="bwd-summary-line">Estimated live portfolio SPY BWD (9 documented strategies, 1 contract each): <strong>~+69 to +115</strong> (around <strong>+100</strong> with 1 contract per listed ticker; 7 strategies still TBD, so the net figure will update as remaining strategies are documented).</p>
+        <h2 id="bwd-summary-title">Estimated SPY β-weighted delta (per 1 contract at entry)</h2>
+        <p class="bwd-summary-line">Estimated live portfolio SPY β-weighted delta (9 documented strategies, 1 contract each): <strong>~+69 to +115</strong> (around <strong>+100</strong> with 1 contract per listed ticker; 7 strategies still TBD, so the net figure will update as remaining strategies are documented).</p>
         <p class="bwd-summary-note">Estimates use Dec 18, 2026 closing prices and 1-year trailing betas vs. SPY, measured at entry per 1 contract (0DTE directional strategies average ~0 across long/short entries; multi-week strategies stack if overlapping positions are open).</p>
       </section>
 
@@ -81,7 +94,7 @@
             </dl>
             <a class="card-cta" href="/trading/volume-profile-breakout/">Read strategy →</a>
           </div>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">±68 (~0 avg)</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">±68 (~0 avg)</span></p>
           <nav class="version-switch" aria-label="Volume Profile Breakout versions">
             <a href="/trading/volume-profile-breakout/">v1.0 Manual Guide</a>
             <a href="/trading/volume-profile-breakout/indicators/">v2.0 Indicators</a>
@@ -110,7 +123,7 @@
             </div>
           </dl>
           <span class="card-cta">Read strategy →</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">+25 (XSP) / ~+40 (SPX)</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">+25 (XSP) / ~+40 (SPX)</span></p>
         </a>
 
         <a class="strategy-row" href="/trading/buy-cycle-dips/">
@@ -134,7 +147,7 @@
             </div>
           </dl>
           <span class="card-cta">Read strategy →</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">+40</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">+40</span></p>
         </a>
 
         <a class="strategy-row" href="/trading/weekly-atm-premium/">
@@ -154,7 +167,7 @@
             </div>
           </dl>
           <span class="card-cta">Read strategy →</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">+40 XSP · +14 GLD · +2 IBIT · +0.3 TLT</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">+40 XSP · +14 GLD · +2 IBIT · +0.3 TLT</span></p>
         </a>
 
         <a class="strategy-row" href="/trading/weekly-known-risk/">
@@ -178,7 +191,7 @@
             </div>
           </dl>
           <span class="card-cta">Read strategy →</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">+54 QQQ · +14 GLD · +0.3 TLT</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">+54 QQQ · +14 GLD · +0.3 TLT</span></p>
         </a>
 
         <a class="strategy-row" href="/trading/weekly-hedge/">
@@ -202,7 +215,7 @@
             </div>
           </dl>
           <span class="card-cta">Read strategy →</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">~−80</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">~−80</span></p>
         </a>
 
         <a class="strategy-row" href="/trading/weekly-pit/">
@@ -226,7 +239,7 @@
             </div>
           </dl>
           <span class="card-cta">Read strategy →</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">~0</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">~0</span></p>
         </a>
 
         <a class="strategy-row" href="/trading/highest-ror/">
@@ -250,7 +263,7 @@
             </div>
           </dl>
           <span class="card-cta">Read strategy →</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">+9</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">+9</span></p>
         </a>
 
         <a class="strategy-row" href="/trading/morning-bell/">
@@ -274,7 +287,7 @@
             </div>
           </dl>
           <span class="card-cta">Read strategy →</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">~−19</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">~−19</span></p>
         </a>
       </div>
 
@@ -286,7 +299,7 @@
             <h3>MP 07 — 10:00AM ORB</h3>
           </div>
           <span class="card-cta">Coming soon</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">TBD</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">TBD</span></p>
         </div>
         <div class="strategy-row strategy-row-soon">
           <div class="strategy-row-main">
@@ -294,7 +307,7 @@
             <h3>OA 1 — Downside Hedge on Up Day</h3>
           </div>
           <span class="card-cta">Coming soon</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">TBD</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">TBD</span></p>
         </div>
         <div class="strategy-row strategy-row-soon">
           <div class="strategy-row-main">
@@ -302,7 +315,7 @@
             <h3>OA 2 — Sandwich</h3>
           </div>
           <span class="card-cta">Coming soon</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">TBD</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">TBD</span></p>
         </div>
         <div class="strategy-row strategy-row-soon">
           <div class="strategy-row-main">
@@ -310,7 +323,7 @@
             <h3>OA 3 — Afternoon Paycheck</h3>
           </div>
           <span class="card-cta">Coming soon</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">TBD</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">TBD</span></p>
         </div>
         <div class="strategy-row strategy-row-soon">
           <div class="strategy-row-main">
@@ -318,7 +331,7 @@
             <h3>OA 4 — Flat Fly</h3>
           </div>
           <span class="card-cta">Coming soon</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">TBD</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">TBD</span></p>
         </div>
         <div class="strategy-row strategy-row-soon">
           <div class="strategy-row-main">
@@ -326,7 +339,7 @@
             <h3>OA 5 — Gamma Scalper</h3>
           </div>
           <span class="card-cta">Coming soon</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">TBD</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">TBD</span></p>
         </div>
         <div class="strategy-row strategy-row-soon">
           <div class="strategy-row-main">
@@ -334,7 +347,7 @@
             <h3>OA 6 — Overnight Asian Gold Bulls</h3>
           </div>
           <span class="card-cta">Coming soon</span>
-          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY BWD</span> <span class="strategy-bwd-value">TBD</span></p>
+          <p class="strategy-bwd"><span class="strategy-bwd-label">Est. SPY β-weighted delta</span> <span class="strategy-bwd-value">TBD</span></p>
         </div>
       </div>
 

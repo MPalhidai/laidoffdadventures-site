@@ -757,6 +757,41 @@ tbody th {
 .strategy-index .lede {
   max-width: 42rem;
   font-size: 1.16rem;
+  margin: 0 0 1.15rem;
+}
+.strategy-intro {
+  margin: 0 0 1rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.strategy-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.strategy-intro-item {
+  padding: 1rem 1.2rem 1.05rem;
+  min-width: 0;
+}
+.strategy-intro-item + .strategy-intro-item {
+  border-left: 1px solid var(--line);
+}
+.strategy-intro-item h2 {
+  margin: 0 0 0.4rem;
+  font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+.strategy-intro-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.5;
 }
 .bwd-summary {
   margin: 0 0 1.6rem;
@@ -941,9 +976,9 @@ a.strategy-row:hover {
   background: var(--accent-soft);
   color: var(--accent-dark);
   font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
   border-radius: 999px;
   padding: 0.18rem 0.55rem;
   white-space: nowrap;
@@ -964,6 +999,11 @@ a.strategy-row:hover {
     align-items: start;
   }
   .strategy-row .card-cta { justify-self: start; }
+  .strategy-intro-grid { grid-template-columns: 1fr; }
+  .strategy-intro-item + .strategy-intro-item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 .table-scroll-hint {
   display: none;
@@ -1014,7 +1054,7 @@ figure.backtest a { display: block; }
   .brand-name { font-size: 1.05rem; }
   .nav { width: 100%; justify-content: flex-start; }
   .nav a { padding: 0.3rem 0.55rem 0.3rem 0; font-size: 0.92rem; }
-  .about-card, .card, .support-block, .bwd-summary { padding-left: 1.15rem; padding-right: 1.15rem; }
+  .about-card, .card, .support-block, .strategy-intro-item, .bwd-summary { padding-left: 1.15rem; padding-right: 1.15rem; }
   .steps li { padding-left: 3.1rem; }
   .version-switch a { flex-basis: 100%; text-align: left; }
   .article h2,
