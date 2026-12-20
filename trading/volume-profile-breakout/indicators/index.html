@@ -64,6 +64,7 @@
       <nav class="toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
+          <li><a href="#the-theory">The Theory</a></li>
           <li><a href="#multi-timeframe-technical-levels">Multi Timeframe Technical Levels</a></li>
           <li><a href="#volume-profile-breakout">Volume Profile Breakout</a></li>
           <li><a href="#profiles-and-shading">Profiles and shading</a></li>
@@ -73,6 +74,16 @@
           <li><a href="#alerts">Alerts</a></li>
         </ol>
       </nav>
+
+      <h2 id="the-theory">The Theory</h2>
+      <p>Volume profile maps where shares actually changed hands, not just where price traded over time. Price spends most of its time consolidating inside high-volume shelves (heavy nodes) where buyers and sellers repeatedly agree on value. Between those shelves sit thinner, low-volume gaps where far fewer shares traded. When price breaks cleanly out of a heavy node into a gap, there is less resting liquidity waiting to absorb the move, so price often crosses the gap quickly on its way to the next high-volume node.</p>
+      <p>Options mechanics can reinforce that move from two sides. On your own contract, buying a call or put gives you options convexity through long gamma: unlike stock, which pays or loses linearly, an option's delta climbs as price runs in your favor so each additional point of movement pays more than the last, while a stall or reversal shrinks delta and slows losses (capped at the premium paid). The trade-off for that convexity is theta (time decay), which is why this strategy does not trade or hold options during consolidations—sitting in sideways chop lets time decay steadily erode the contract without giving gamma a directional move to work with. Waiting for a clean breakout into a thin low-volume gap aims to be in the trade only when price has room to move quickly. On the other side of the trade, market makers who sold those options typically hedge by buying stock as price rises (or selling as price falls), which inside a thin gap can add momentum toward the next node. None of this is a guarantee—false breakouts still happen—which is why the script pairs breakout entries with a minimum gap filter, next-node profit targets, and defined failed-breakout exits.</p>
+      <figure class="chart diagram theory-visual">
+        <a href="/trading/assets/volume-profile-theory-visual.png">
+          <img src="/trading/assets/volume-profile-theory-visual.png" width="3240" height="1392" alt="Two-panel teaching diagram titled Volume Profile Breakout — The Mechanics Behind the Setup. The left panel shows a volume profile with upper and lower heavy nodes, a low-volume gap, a buy-call entry at the node top plus 0.2 times ATR, and an ER1 take-profit at the next node. The right panel compares linear stock P and L with long-option convexity from long gamma, and shows theta decay if price stalls sideways in a node.">
+        </a>
+        <figcaption><strong>Figure.</strong> Volume Profile Breakout — the mechanics behind the setup. Left: heavy nodes, a low-volume gap, and a breakout toward the next node. Right: long gamma versus theta. Illustrative diagram for educational and informational purposes only. Open the image for a full-size view.</figcaption>
+      </figure>
 
       <h2 id="multi-timeframe-technical-levels">Multi Timeframe Technical Levels</h2>
       <p><a href="https://www.tradingview.com/script/8B9JFBOi-Multi-Timeframe-Technical-Levels/" target="_blank" rel="noopener noreferrer">Multi Timeframe Technical Levels</a> draws a rainbow of simple moving averages, plus ATR levels, on the chart:</p>
