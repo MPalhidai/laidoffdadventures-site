@@ -754,10 +754,8 @@ tbody th {
   margin: 0 0 1.15rem;
   letter-spacing: -0.02em;
 }
-.strategy-index .lede {
-  max-width: 42rem;
-  font-size: 1.16rem;
-  margin: 0 0 1.15rem;
+.strategy-index > .disclaimer:not(.disclaimer-bottom) {
+  margin: 0 0 1.25rem;
 }
 .strategy-intro {
   margin: 0 0 1rem;
