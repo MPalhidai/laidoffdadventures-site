@@ -758,6 +758,39 @@ tbody th {
   max-width: 42rem;
   font-size: 1.16rem;
 }
+.bwd-summary {
+  margin: 0 0 1.6rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.05rem 1.2rem 1.1rem;
+}
+.bwd-summary h2 {
+  margin: 0 0 0.45rem;
+  font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: var(--accent-dark);
+}
+.bwd-summary-line {
+  margin: 0 0 0.55rem;
+  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+.bwd-summary-line strong {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.bwd-summary-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
 .strategy-index > h2 {
   margin: 0.4rem 0 1rem;
   font-size: clamp(1.4rem, 3vw, 1.75rem);
@@ -894,6 +927,35 @@ a.strategy-row:hover {
   font-weight: 600;
 }
 .strategy-row-soon h3 { color: var(--ink-soft); }
+.strategy-bwd {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  margin: 0.1rem 0 0;
+  min-width: 0;
+}
+.strategy-bwd-label {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  white-space: nowrap;
+}
+.strategy-bwd-value {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.strategy-row-soon .strategy-bwd-value { color: var(--ink-soft); }
+.strategy-row-feature .strategy-bwd { margin: 0; }
 
 @media (max-width: 860px) {
   .strategy-row,
@@ -952,7 +1014,7 @@ figure.backtest a { display: block; }
   .brand-name { font-size: 1.05rem; }
   .nav { width: 100%; justify-content: flex-start; }
   .nav a { padding: 0.3rem 0.55rem 0.3rem 0; font-size: 0.92rem; }
-  .about-card, .card, .support-block { padding-left: 1.15rem; padding-right: 1.15rem; }
+  .about-card, .card, .support-block, .bwd-summary { padding-left: 1.15rem; padding-right: 1.15rem; }
   .steps li { padding-left: 3.1rem; }
   .version-switch a { flex-basis: 100%; text-align: left; }
   .article h2,
