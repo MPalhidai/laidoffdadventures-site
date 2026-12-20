@@ -61,6 +61,13 @@
 
       <p class="lede">Volume profile trading reads where shares actually changed hands: price spends most of its time, and most of its volume, inside consolidations, and the thin gaps in the profile between them are areas price tends to cross quickly on its way to the next consolidation.</p>
       <p>When you buy an option, the market maker who sold it usually hedges by buying the stock as price moves up (for a call) or selling it as price moves down (for a put). In a low-supply gap there are few sellers waiting, so that forced hedge buying can push price further in your direction. It is not a guarantee, but it can give you an edge because the option reprices quickly.</p>
+      <p>Buying a call or put also gives this strategy options convexity through long gamma. Shares pay or lose about the same amount for each point of price. An option’s delta rises as the move goes your way, so later points can pay more than earlier ones. If price stalls or turns back, delta shrinks and losses slow, and the most the contract can lose is the premium paid. The cost of that shape is theta, or time decay. That is why this strategy does not trade or hold options while price is consolidating: sideways chop lets decay wear the contract down without giving gamma a directional move. Waiting for a clean break into a thin gap aims to be in the trade only when price has room to travel quickly. False breakouts still happen, so the only rule below still applies, and none of this is a guarantee.</p>
+      <figure class="chart diagram theory-visual">
+        <a href="/trading/assets/volume-profile-theory-visual.png">
+          <img src="/trading/assets/volume-profile-theory-visual.png" width="3240" height="1392" alt="Two-panel teaching diagram titled Volume Profile Breakout — The Mechanics Behind the Setup. The left panel shows a volume profile with upper and lower heavy nodes, a low-volume gap, a buy-call entry at the node top plus 0.2 times ATR, and an ER1 take-profit at the next node. The right panel compares linear stock P and L with long-option convexity from long gamma, and shows theta decay if price stalls sideways in a node.">
+        </a>
+        <figcaption><strong>Figure.</strong> Volume Profile Breakout — the mechanics behind the setup. Left: heavy nodes, a low-volume gap, and a breakout toward the next node. Right: long gamma versus theta. Illustrative diagram for educational and informational purposes only. Open the image for a full-size view.</figcaption>
+      </figure>
 
       <aside class="indicator-offer">
         <p>The same levels, ready on your chart. My free TradingView indicator is called <strong>Multi-Timeframe Technical Levels</strong>.</p>

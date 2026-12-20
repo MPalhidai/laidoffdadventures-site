@@ -568,6 +568,26 @@ figure.chart img {
 figure.backtest img {
   background: #fff;
 }
+figure.chart.diagram {
+  background: var(--bg-elev);
+}
+figure.chart.diagram img {
+  background: #f7f3ea;
+}
+figure.chart.diagram a {
+  display: block;
+}
+.article figure.chart.theory-visual {
+  max-width: 100%;
+}
+@media (min-width: 980px) {
+  .article figure.chart.theory-visual {
+    width: min(68rem, calc(100vw - 3rem));
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
 figure.chart figcaption {
   padding: 0.8rem 1rem 0.95rem;
   font-size: 0.95rem;
