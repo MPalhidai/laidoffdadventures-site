@@ -654,6 +654,20 @@ tbody th {
   color: var(--ink);
   white-space: nowrap;
 }
+.input-note {
+  display: block;
+  white-space: normal;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+  line-height: 1.45;
+}
+.inputs-table table {
+  min-width: 0;
+}
+.inputs-table tbody th {
+  white-space: normal;
+}
 
 .toc {
   background: var(--bg-elev);

@@ -131,7 +131,7 @@
       </ul>
 
       <h3 id="exit-rules">Exit rules (ER1–ER10)</h3>
-      <p>If more than one exit is true at the same time, the names are joined with a plus sign, such as <code>ER1+ER2</code>. The order is <strong>ER9, ER8, ER4, ER10, ER1/ER2/ER3, ER5, ER6, ER7</strong>. ER1, ER2, and ER3 share one step in that order. ER10 is the ATR trailing stop and is judged on the confirmed bar close, next to the ER4 stop.</p>
+      <p>If more than one exit is true at the same time, the names are joined with a plus sign, such as <code>ER1+ER2</code>. The listed order is <strong>ER9, ER8, ER4, ER1/ER2/ER3, ER5, ER6, ER7</strong>, with ER10 included when the trailing stop is also true on that bar. ER1, ER2, and ER3 share one step in that order. ER10 is judged on the confirmed bar close.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -198,30 +198,26 @@
 
       <h3 id="exit-inputs">Exit inputs</h3>
       <p>These three inputs sit under <strong>Exits</strong> and control ER10. The other exit defaults are the rules in the table above.</p>
-      <div class="table-wrap">
+      <div class="table-wrap inputs-table">
         <table>
           <thead>
             <tr>
               <th scope="col">Input</th>
               <th scope="col">Default</th>
-              <th scope="col">What it does</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Use ATR trailing stop</th>
+              <th scope="row">Use ATR trailing stop<br><span class="input-note">Turns ER10 on. When it is off, the trailing stop does not fire.</span></th>
               <td><code>true</code></td>
-              <td>Turns ER10 on. When it is off, the trailing stop does not fire.</td>
             </tr>
             <tr>
-              <th scope="row">ATR trailing stop length</th>
+              <th scope="row">ATR trailing stop length<br><span class="input-note">Length of the 2-minute ATR used by the trail.</span></th>
               <td><code>14</code></td>
-              <td>Length of the 2-minute ATR used by the trail.</td>
             </tr>
             <tr>
-              <th scope="row">ATR trailing stop (x ATR)</th>
+              <th scope="row">ATR trailing stop (x ATR)<br><span class="input-note">How far price must pull back from the best close, measured in ATR units, before ER10 exits.</span></th>
               <td><code>2.5</code></td>
-              <td>How far price must pull back from the best close, measured in ATR units, before ER10 exits.</td>
             </tr>
           </tbody>
         </table>
