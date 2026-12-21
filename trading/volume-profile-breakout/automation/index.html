@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Automated Trading Setup v3.0 — Laid Off Dad Ventures</title>
-  <meta name="description" content="A free guide to wiring four Volume Profile Breakout alerts to an Option Alpha paper-trading bot: position size, webhooks, and an end-of-session close.">
+  <meta name="description" content="How four 2m Volume Profile Breakout alerts can be wired to an Option Alpha paper-trading bot: position size, webhooks, and an end-of-session close.">
   <meta name="author" content="Michael Palhidai">
   <meta name="theme-color" content="#F6F0E6">
   <link rel="canonical" href="https://laidoffdadventures.com/trading/volume-profile-breakout/automation/">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Laid Off Dad Ventures">
   <meta property="og:title" content="Automated Trading Setup v3.0">
-  <meta property="og:description" content="How four Volume Profile Breakout signals connect to an Option Alpha paper-trading bot.">
+  <meta property="og:description" content="How four 2m Volume Profile Breakout signals connect to an Option Alpha paper-trading bot.">
   <meta property="og:url" content="https://laidoffdadventures.com/trading/volume-profile-breakout/automation/">
   <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@Laid_Off_Dad">
   <meta name="twitter:title" content="Automated Trading Setup v3.0">
-  <meta name="twitter:description" content="How four Volume Profile Breakout signals connect to an Option Alpha paper-trading bot.">
+  <meta name="twitter:description" content="How four 2m Volume Profile Breakout signals connect to an Option Alpha paper-trading bot.">
   <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -37,7 +37,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/trading/">Trading guide</a>
+        <a href="/trading/">Strategies</a>
       </nav>
     </div>
   </header>
@@ -52,14 +52,14 @@
           <a href="/trading/volume-profile-breakout/automation/" aria-current="page">v3.0 Automation Setup</a>
         </nav>
       </div>
-      <p class="kicker"><span>Free guide</span><span>Version 3.0</span><span>December 18, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>Version 3.0</span><span>December 21, 2026</span></p>
       <h1>Automated trading and setup</h1>
 
       <aside class="disclaimer" role="note">
         <p><strong>This is not financial or investment advice.</strong> It is a description of a setup, not a recommendation to trade any symbol or option.</p>
       </aside>
 
-      <p class="lede">This page describes how the four signals from <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Volume Profile Breakout</a> can be wired to an Option Alpha paper-trading bot. The indicator defaults, including exit rules ER1–ER9, are on the <a href="/trading/volume-profile-breakout/indicators/#exit-rules">indicators page</a>. The hand-drawn version of the method is the <a href="/trading/volume-profile-breakout/">manual guide</a>.</p>
+      <p class="lede">This page describes how the four signals from <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">2m Volume Profile Breakout</a> can be wired to an Option Alpha paper-trading bot. The script is built specifically for the 2-minute chart. The indicator defaults, including exit rules ER1–ER10, are on the <a href="/trading/volume-profile-breakout/indicators/#exit-rules">indicators page</a>. The hand-drawn version of the method is the <a href="/trading/volume-profile-breakout/">manual strategy</a>.</p>
 
       <nav class="toc" aria-label="On this page">
         <h2>On this page</h2>
@@ -114,11 +114,11 @@
       <p>On each automation, run <strong>Test Hook</strong>. That sends a sample request to the webhook so you can confirm Option Alpha receives it before any TradingView alert uses the URL.</p>
 
       <h2 id="tradingview-alerts">Wiring the four TradingView alerts</h2>
-      <p>Create the alerts from <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Volume Profile Breakout</a> on a 2-minute chart. There are four alerts, and each one maps to the automation with the same name.</p>
+      <p>Create the alerts from <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">2m Volume Profile Breakout</a> on a 2-minute chart. The script is built specifically for that timeframe. There are four alerts, and each one maps to the automation with the same name.</p>
       <ol class="steps">
-        <li><strong>Add the indicator.</strong> Put <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Volume Profile Breakout</a> on a 2-minute chart.</li>
+        <li><strong>Add the indicator.</strong> Put <a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">2m Volume Profile Breakout</a> on a 2-minute chart.</li>
         <li><strong>Create four alerts.</strong> Name them <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>, matching the four signal names.</li>
-        <li><strong>Set the trigger.</strong> Set Trigger to <code>Once Per Bar</code>. An intrabar entry, and the <a href="/trading/volume-profile-breakout/indicators/#exit-rules">ER1–ER3</a> take profits, can then send as soon as they happen instead of waiting for the bar to close.</li>
+        <li><strong>Set the trigger.</strong> Set Trigger to <code>Once Per Bar</code>. An intrabar entry, and the <a href="/trading/volume-profile-breakout/indicators/#exit-rules">ER1–ER3</a> take profits, can then send as soon as they happen instead of waiting for the bar to close. Close-based exits, including the default <a href="/trading/volume-profile-breakout/indicators/#exit-rules">ER10</a> ATR trailing stop, still fire the same <strong>Sell call</strong> or <strong>Sell put</strong> alert on the confirmed bar close.</li>
         <li><strong>Paste the webhook.</strong> Under Notifications, paste the Option Alpha webhook URL for the automation with the same signal name.</li>
       </ol>
 
@@ -127,6 +127,7 @@
         <li><strong>Paper-test first.</strong> Run the bot on the paper account and watch a full session before treating the wiring as finished.</li>
         <li><strong>Confirm delivery.</strong> Use Test Hook, then a real alert, and confirm the webhook arrives before trusting live execution.</li>
         <li><strong>End of session.</strong> <a href="/trading/volume-profile-breakout/indicators/#exit-rules">ER8</a> closes the position at 3:50 PM ET / 2:50 PM CT, on the bar close.</li>
+        <li><strong>ATR trailing stop.</strong> <a href="/trading/volume-profile-breakout/indicators/#exit-rules">ER10</a> is enabled by default. After the entry bar, a confirmed close that pulls back at least 2.5× the 2-minute ATR(14) from the best close since entry fires <strong>Sell call</strong> or <strong>Sell put</strong>.</li>
         <li><strong>Information only.</strong> This page describes how the alerts and automations are connected. It is not a recommendation to trade, and it is not a promise that an alert will fill or that a position will work out.</li>
       </ul>
 
@@ -159,7 +160,7 @@
     <div class="wrap footer-grid">
       <div>
         <p class="support-label">Support my family by leaving a tip</p>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
