@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Free Indicators with Webhooks v2.0 — Laid Off Dad Ventures</title>
-  <meta name="description" content="A free guide to two TradingView indicators: Multi Timeframe Technical Levels, and Volume Profile Breakout with four webhook signals on a 2-minute chart.">
+  <meta name="description" content="Default settings for two TradingView indicators: Multi Timeframe Technical Levels, and 2m Volume Profile Breakout with four webhook signals on a 2-minute chart.">
   <meta name="author" content="Michael Palhidai">
   <meta name="theme-color" content="#F6F0E6">
   <link rel="canonical" href="https://laidoffdadventures.com/trading/volume-profile-breakout/indicators/">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Laid Off Dad Ventures">
   <meta property="og:title" content="Free Indicators with Webhooks v2.0">
-  <meta property="og:description" content="Two free TradingView indicators: multi-timeframe levels, and a 2-minute volume-profile breakout with four webhook signals.">
+  <meta property="og:description" content="Two free TradingView indicators: multi-timeframe levels, and 2m Volume Profile Breakout with four webhook signals on a 2-minute chart.">
   <meta property="og:url" content="https://laidoffdadventures.com/trading/volume-profile-breakout/indicators/">
   <meta property="og:image" content="https://laidoffdadventures.com/images/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@Laid_Off_Dad">
   <meta name="twitter:title" content="Free Indicators with Webhooks v2.0">
-  <meta name="twitter:description" content="Two free TradingView indicators: multi-timeframe levels, and a 2-minute volume-profile breakout with four webhook signals.">
+  <meta name="twitter:description" content="Two free TradingView indicators: multi-timeframe levels, and 2m Volume Profile Breakout with four webhook signals on a 2-minute chart.">
   <meta name="twitter:image" content="https://laidoffdadventures.com/images/og-image.png">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -37,7 +37,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/trading/">Trading guide</a>
+        <a href="/trading/">Strategies</a>
       </nav>
     </div>
   </header>
@@ -52,25 +52,26 @@
           <a href="/trading/volume-profile-breakout/automation/">v3.0 Automation Setup</a>
         </nav>
       </div>
-      <p class="kicker"><span>Free guide</span><span>Version 2.0</span><span>December 18, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>Version 2.0</span><span>December 21, 2026</span></p>
       <h1>Free indicators with webhooks</h1>
 
       <aside class="disclaimer" role="note">
         <p><strong>This is not financial or investment advice.</strong> It is a description of indicator settings, not a recommendation to trade any symbol or option.</p>
       </aside>
 
-      <p class="lede">These are the two free TradingView indicators I publish, and the defaults they ship with. Multi Timeframe Technical Levels draws the moving averages and ATR levels. Volume Profile Breakout reads a 2-minute volume profile and can send four webhook signals. The hand-drawn version of the same method is the <a href="/trading/volume-profile-breakout/">manual guide</a>. Connecting the signals to a paper-trading bot is the <a href="/trading/volume-profile-breakout/automation/">automation setup</a>.</p>
+      <p class="lede">These are the two free TradingView indicators I publish, and the defaults they ship with. Multi Timeframe Technical Levels draws the moving averages and ATR levels. <strong>2m Volume Profile Breakout</strong> is built specifically for the 2-minute chart. It reads a 2-minute volume profile and can send four webhook signals. The hand-drawn version of the same method is the <a href="/trading/volume-profile-breakout/">manual strategy</a>. Connecting the signals to a paper-trading bot is the <a href="/trading/volume-profile-breakout/automation/">automation setup</a>.</p>
 
       <nav class="toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
           <li><a href="#the-theory">The Theory</a></li>
           <li><a href="#multi-timeframe-technical-levels">Multi Timeframe Technical Levels</a></li>
-          <li><a href="#volume-profile-breakout">Volume Profile Breakout</a></li>
+          <li><a href="#volume-profile-breakout">2m Volume Profile Breakout</a></li>
           <li><a href="#profiles-and-shading">Profiles and shading</a></li>
           <li><a href="#entries">Entries</a></li>
           <li><a href="#filters">Filters</a></li>
-          <li><a href="#exit-rules">Exit rules (ER1–ER9)</a></li>
+          <li><a href="#exit-rules">Exit rules (ER1–ER10)</a></li>
+          <li><a href="#exit-inputs">Exit inputs</a></li>
           <li><a href="#alerts">Alerts</a></li>
         </ol>
       </nav>
@@ -99,18 +100,18 @@
         <a class="btn btn-indicator" href="https://www.tradingview.com/script/8B9JFBOi-Multi-Timeframe-Technical-Levels/" target="_blank" rel="noopener noreferrer">Open Multi Timeframe Technical Levels on TradingView</a>
       </aside>
 
-      <h2 id="volume-profile-breakout">Volume Profile Breakout</h2>
-      <p><a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Volume Profile Breakout</a> runs on a 2-minute chart. It keeps one position at a time and uses four signal names: <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>. The settings below are the defaults this version ships with.</p>
+      <h2 id="volume-profile-breakout">2m Volume Profile Breakout</h2>
+      <p><a href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">2m Volume Profile Breakout</a> is built specifically for the 2-minute chart. The 2m in the name marks that timeframe. It keeps one position at a time and uses four signal names: <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>. The settings below are the defaults this version ships with.</p>
       <aside class="indicator-offer">
-        <p>The published script is <strong>Volume Profile Breakout</strong>.</p>
-        <a class="btn btn-indicator" href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Open Volume Profile Breakout on TradingView</a>
+        <p>The published script is <strong>2m Volume Profile Breakout</strong>. The name marks the 2-minute chart it is built for.</p>
+        <a class="btn btn-indicator" href="https://www.tradingview.com/script/ZSLzPJBh-Volume-Profile-Breakout/" target="_blank" rel="noopener noreferrer">Open 2m Volume Profile Breakout on TradingView</a>
       </aside>
 
       <h3 id="profiles-and-shading">Profiles and shading</h3>
       <ul>
         <li><strong>Prior-sessions profile.</strong> 390 two-minute bars, which is 2 sessions. The profile is frozen at the open.</li>
-        <li><strong>Heavy nodes.</strong> The default node set. A row qualifies at 40% of the point of control (POC), and a node needs at least 2 rows.</li>
-        <li><strong>Developing profile.</strong> Minimum 20 bars, 25% minimum volume, and a node age of 15 bars.</li>
+        <li><strong>Node used.</strong> The default is <strong>Value area</strong>. That uses the prior sessions’ 70% value area as the consolidation zone. <strong>Heavy nodes</strong> remains available as an optional setting. A heavy row qualifies at 40% of the point of control (POC), and a heavy node needs at least 2 rows.</li>
+        <li><strong>Developing profile.</strong> Minimum 20 bars, 25% minimum volume, and a node age of 15 bars. Today’s developing profile still uses heavy nodes, whatever <code>Node used</code> is set to.</li>
         <li><strong>Shading.</strong> Red at 20% opacity, drawn full width across the node. It is display only and does not change the signals.</li>
       </ul>
 
@@ -129,8 +130,8 @@
         <li><strong>Daily ATR Rank.</strong> At least 40. The rank is the 14-day ATR as a percent of price, ranked over the last 252 trading days, on a 0–100 scale. A setting of 0 turns this filter off.</li>
       </ul>
 
-      <h3 id="exit-rules">Exit rules (ER1–ER9)</h3>
-      <p>If more than one exit is true at the same time, the names are joined with a plus sign, such as <code>ER1+ER2</code>. The order is <strong>ER9, ER8, ER4, ER1/ER2/ER3, ER5, ER6, ER7</strong>. ER1, ER2, and ER3 share one step in that order.</p>
+      <h3 id="exit-rules">Exit rules (ER1–ER10)</h3>
+      <p>If more than one exit is true at the same time, the names are joined with a plus sign, such as <code>ER1+ER2</code>. The listed order is <strong>ER9, ER8, ER4, ER1/ER2/ER3, ER5, ER6, ER7</strong>, with ER10 included when the trailing stop is also true on that bar. ER1, ER2, and ER3 share one step in that order. ER10 is judged on the confirmed bar close.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -143,7 +144,7 @@
           <tbody>
             <tr>
               <th scope="row">ER1</th>
-              <td>Next node take profit. Defaults to Heavy nodes, the same nodes the signals use. There is an option for All nodes.</td>
+              <td>Next node take profit. Defaults to the same nodes the signals use, which is Value area unless <code>Node used</code> is set to Heavy nodes. There is an option for All nodes.</td>
               <td>Intrabar touch</td>
             </tr>
             <tr>
@@ -186,12 +187,44 @@
               <td>Carried into a new session.</td>
               <td>Bar close</td>
             </tr>
+            <tr>
+              <th scope="row">ER10</th>
+              <td>ATR trailing stop. Enabled by default. On a confirmed bar close after the entry bar, the script tracks the best close since entry, starting from the entry bar’s high for a call or the entry bar’s low for a put. It exits when price pulls back at least 2.5× the 2-minute ATR(14). The trail stays on while the setting is enabled, with no profit floor. It resets when the script is flat or on an ER7 reversal, and it fires the existing <strong>Sell call</strong> or <strong>Sell put</strong> alert.</td>
+              <td>Bar close</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="exit-inputs">Exit inputs</h3>
+      <p>These three inputs sit under <strong>Exits</strong> and control ER10. The other exit defaults are the rules in the table above.</p>
+      <div class="table-wrap inputs-table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Input</th>
+              <th scope="col">Default</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Use ATR trailing stop<br><span class="input-note">Turns ER10 on. When it is off, the trailing stop does not fire.</span></th>
+              <td><code>true</code></td>
+            </tr>
+            <tr>
+              <th scope="row">ATR trailing stop length<br><span class="input-note">Length of the 2-minute ATR used by the trail.</span></th>
+              <td><code>14</code></td>
+            </tr>
+            <tr>
+              <th scope="row">ATR trailing stop (x ATR)<br><span class="input-note">How far price must pull back from the best close, measured in ATR units, before ER10 exits.</span></th>
+              <td><code>2.5</code></td>
+            </tr>
           </tbody>
         </table>
       </div>
 
       <h3 id="alerts">Alerts</h3>
-      <p>The script has four alerts, one for each signal name: <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>. Set each alert’s Trigger to <code>Once Per Bar</code>. That timing is what lets an intrabar entry, and the ER1–ER3 take profits, send without waiting for the bar to close. The <a href="/trading/volume-profile-breakout/automation/">automation setup</a> shows how to paste a matching webhook URL under Notifications.</p>
+      <p>The script has four alerts, one for each signal name: <strong>Buy call</strong>, <strong>Sell call</strong>, <strong>Buy put</strong>, and <strong>Sell put</strong>. Set each alert’s Trigger to <code>Once Per Bar</code>. That timing is what lets an intrabar entry, and the ER1–ER3 take profits, send without waiting for the bar to close. ER10 waits for the confirmed bar close, then fires the same <strong>Sell call</strong> or <strong>Sell put</strong> alert. The <a href="/trading/volume-profile-breakout/automation/">automation setup</a> shows how to paste a matching webhook URL under Notifications.</p>
 
       <section class="support-block" aria-labelledby="support-title">
         <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
@@ -222,7 +255,7 @@
     <div class="wrap footer-grid">
       <div>
         <p class="support-label">Support my family by leaving a tip</p>
-        <p class="support-note">Tips are optional, and appreciated. They help keep the trading guide free.</p>
+        <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
         <div class="support-actions">
           <a class="btn btn-x" href="https://x.com/Laid_Off_Dad" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.726-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
