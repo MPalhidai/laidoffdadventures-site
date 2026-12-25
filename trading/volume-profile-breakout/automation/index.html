@@ -52,7 +52,7 @@
           <a href="/trading/volume-profile-breakout/automation/" aria-current="page">v3.0 Automation Setup</a>
         </nav>
       </div>
-      <p class="kicker"><span>Free strategy</span><span>Version 3.0</span><span>December 21, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>Version 3.0</span><span>December 25, 2026</span></p>
       <h1>Automated trading and setup</h1>
 
       <aside class="disclaimer" role="note">
@@ -126,7 +126,8 @@
       <ul>
         <li><strong>Paper-test first.</strong> Run the bot on the paper account and watch a full session before treating the wiring as finished.</li>
         <li><strong>Confirm delivery.</strong> Use Test Hook, then a real alert, and confirm the webhook arrives before trusting live execution.</li>
-        <li><strong>End of session.</strong> <a href="/trading/volume-profile-breakout/indicators/#exit-rules">ER8</a> closes the position at 3:50 PM ET / 2:50 PM CT, on the bar close.</li>
+        <li><strong>End of session.</strong> <a href="/trading/volume-profile-breakout/indicators/#exit-rules">ER8</a> closes the position at 3:54 PM ET / 2:54 PM CT, on the 3:54–3:56 PM bar close. On weekday July 3, Black Friday, and weekday Dec 24, the script treats the day as a US half day: the regular session is 9:30 AM–1:00 PM ET, entries are 9:30 AM–12:45 PM ET, and ER8 uses 12:54 PM ET / 11:54 AM CT.</li>
+        <li><strong>Entries per day.</strong> The indicator default is at most 4 entries/day for SPY and QQQ. Backtesting on individual stocks showed 1 entry/day performed better with much lower drawdown. The bot follows the alerts the indicator sends.</li>
         <li><strong>ATR trailing stop.</strong> <a href="/trading/volume-profile-breakout/indicators/#exit-rules">ER10</a> is enabled by default. After the entry bar, a confirmed close that pulls back at least 2.5× the 2-minute ATR(14) from the best close since entry fires <strong>Sell call</strong> or <strong>Sell put</strong>.</li>
         <li><strong>Information only.</strong> This page describes how the alerts and automations are connected. It is not a recommendation to trade, and it is not a promise that an alert will fill or that a position will work out.</li>
       </ul>
