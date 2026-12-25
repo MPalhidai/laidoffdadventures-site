@@ -52,7 +52,7 @@
           <a href="/trading/volume-profile-breakout/automation/">v3.0 Automation Setup</a>
         </nav>
       </div>
-      <p class="kicker"><span>Free strategy</span><span>Version 2.0</span><span>December 21, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>Version 2.0</span><span>December 25, 2026</span></p>
       <h1>Free indicators with webhooks</h1>
 
       <aside class="disclaimer" role="note">
@@ -109,10 +109,10 @@
 
       <h3 id="profiles-and-shading">Profiles and shading</h3>
       <ul>
-        <li><strong>Prior-sessions profile.</strong> 390 two-minute bars, which is 2 sessions. The profile is frozen at the open.</li>
-        <li><strong>Node used.</strong> The default is <strong>Value area</strong>. That uses the prior sessions’ 70% value area as the consolidation zone. <strong>Heavy nodes</strong> remains available as an optional setting. A heavy row qualifies at 40% of the point of control (POC), and a heavy node needs at least 2 rows.</li>
+        <li><strong>Prior-session profile.</strong> 195 two-minute bars, which is 1 full 2-minute regular session. The profile is frozen at the open.</li>
+        <li><strong>Node used.</strong> The default is <strong>Value area</strong>. That uses the prior session’s 70% value area as the consolidation zone. <strong>Heavy nodes</strong> remains available as an optional setting. A heavy row qualifies at 40% of the point of control (POC), and a heavy node needs at least 2 rows.</li>
         <li><strong>Developing profile.</strong> Minimum 20 bars, 25% minimum volume, and a node age of 15 bars. Today’s developing profile still uses heavy nodes, whatever <code>Node used</code> is set to.</li>
-        <li><strong>Shading.</strong> Red at 20% opacity, drawn full width across the node. It is display only and does not change the signals.</li>
+        <li><strong>Shading.</strong> Red at 20% opacity, drawn full width across the active nodes. Prior-session nodes and today’s developing nodes merge into one shaded band when they overlap, or when the gap between them is smaller than <code>Min gap to next node (%)</code> (default 0.5%). Dead zones where no trade can fire then show as one continuous band. The shading updates live when <code>Min gap %</code> changes. It is display only and does not change the signals.</li>
       </ul>
 
       <h3 id="entries">Entries</h3>
@@ -126,8 +126,9 @@
       <ul>
         <li><strong>Prior close past the 9 SMA.</strong> Calls need <code>close[1] &gt; 9 SMA[1]</code>. Puts need <code>close[1] &lt; 9 SMA[1]</code>. A bar blocked by this filter does not spend the node and does not start the cooldown.</li>
         <li><strong>Gap to the next node.</strong> At least 0.5%.</li>
-        <li><strong>Entries per day.</strong> At most 4.</li>
+        <li><strong>Entries per day.</strong> At most 4. That default is for SPY and QQQ. Backtesting on individual stocks showed 1 entry/day performed better with much lower drawdown.</li>
         <li><strong>Daily ATR Rank.</strong> At least 40. The rank is the 14-day ATR as a percent of price, ranked over the last 252 trading days, on a 0–100 scale. A setting of 0 turns this filter off.</li>
+        <li><strong>Min time-of-day RVOL.</strong> Default 0.7, over a 10-session lookback. The filter compares today’s cumulative regular-session volume through the prior completed bar against the 10-session average at the same clock time. It applies to entries and reversals. A setting of 0 turns this filter off. It keeps the strategy out of dead or low-volume sessions during the day. Daily ATR Rank still defaults to 40 and looks at completed prior days.</li>
       </ul>
 
       <h3 id="exit-rules">Exit rules (ER1–ER10)</h3>
@@ -179,7 +180,7 @@
             </tr>
             <tr>
               <th scope="row">ER8</th>
-              <td>End of session, 3:50 PM ET / 2:50 PM CT.</td>
+              <td>End of session, 3:54 PM ET / 2:54 PM CT, on the 3:54–3:56 PM bar. On weekday July 3, Black Friday, and weekday Dec 24, the script treats the day as a US half day and this exit uses 12:54 PM ET / 11:54 AM CT.</td>
               <td>Bar close</td>
             </tr>
             <tr>
@@ -195,6 +196,7 @@
           </tbody>
         </table>
       </div>
+      <p>On a regular day the ER8 window is <code>1554-1600</code> ET, so the exit prints on the 15:54–15:56 bar close, 4 minutes before the 4:00 PM close. On weekday July 3, Black Friday, and weekday Dec 24, the regular session adjusts to <code>0930-1300</code>, entries to <code>0930-1245</code>, and the ER8 window to <code>1254-1300</code> ET.</p>
 
       <h3 id="exit-inputs">Exit inputs</h3>
       <p>These three inputs sit under <strong>Exits</strong> and control ER10. The other exit defaults are the rules in the table above.</p>
