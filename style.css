@@ -448,8 +448,50 @@ h1, h2, h3, h4, .brand-name, .tagline {
 .article h1 {
   font-size: clamp(2rem, 5.5vw, 2.85rem);
   font-weight: 700;
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.85rem;
   letter-spacing: -0.02em;
+}
+.strategy-highlight {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.15rem;
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 1rem;
+  background: var(--gold-soft);
+  border: 1px solid #e0c78a;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.strategy-highlight span {
+  min-width: 0;
+}
+.strategy-highlight > span + span::before {
+  content: "·";
+  margin-right: 1.15rem;
+  opacity: 0.55;
+}
+.strategy-highlight strong {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.strategy-highlight .delta-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.45rem;
+}
+.strategy-highlight .delta-list span + span::before {
+  content: "·";
+  margin-right: 0.45rem;
+  font-weight: 700;
+  opacity: 0.55;
+}
+.stats-table table {
+  min-width: 0;
+}
+.stats-table tbody th {
+  white-space: normal;
 }
 .article h2 {
   font-size: clamp(1.4rem, 3vw, 1.75rem);
@@ -1037,6 +1079,33 @@ figure.backtest a { display: block; }
 }
 
 @media (max-width: 520px) {
+  .kicker {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+  .kicker span + span::before {
+    content: none;
+    margin: 0;
+  }
+  .strategy-highlight {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .strategy-highlight > span + span::before {
+    content: none;
+    margin: 0;
+  }
+  .strategy-highlight .delta-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+  .strategy-highlight .delta-list span + span::before {
+    content: none;
+    margin: 0;
+  }
   body { font-size: 1.05rem; }
   .hero { padding: 2.5rem 0 2rem; }
   .site-header .wrap {

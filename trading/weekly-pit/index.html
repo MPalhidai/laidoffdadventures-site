@@ -37,7 +37,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#projects">Projects</a>
-        <a href="/trading/">Strategies</a>
+        <a href="/trading/">Trading strategies</a>
       </nav>
     </div>
   </header>
@@ -47,29 +47,28 @@
       <div class="guide-toolbar">
         <a class="back-link" href="/trading/">← All Strategies</a>
       </div>
-      <p class="kicker"><span>Free strategy</span><span>MP 06</span><span>December 18, 2026</span></p>
+      <p class="kicker"><span>Free strategy</span><span>MP 06</span><span>Last updated December 29, 2026</span></p>
       <h1>Weekly PIT</h1>
+      <p class="strategy-highlight"><span>Profit factor <strong>1.51</strong></span><span>Est. SPY β-weighted delta <strong>~0</strong></span></p>
 
       <aside class="disclaimer" role="note">
         <p><strong>This is not financial or investment advice.</strong> It is a description of a method, not a recommendation to trade any symbol or option.</p>
       </aside>
-
-      <p class="lede">Weekly PIT, short for Pullback In Time, sells an XSP iron condor when the market is rotating and relatively flat. This page describes the rules as written. It is not a recommendation to place the trade.</p>
 
       <nav class="toc" aria-label="On this page">
         <h2>On this page</h2>
         <ol>
           <li><a href="#theory">Theory</a></li>
           <li><a href="#position">The position</a></li>
+          <li><a href="#variations">Variations</a></li>
           <li><a href="#entry-and-exit">Entry and exit</a></li>
           <li><a href="#backtest">Option Alpha backtest</a></li>
           <li><a href="#notes">Notes</a></li>
-          <li><a href="#recap">Recap</a></li>
         </ol>
       </nav>
 
       <h2 id="theory">Theory</h2>
-      <p>The S&amp;P 500 goes through periods of rotation. Growth lags and defensives lead, but the overall market stays relatively flat as breadth widens. The notes call this a pullback in time, because time needs to catch up to growth valuations. Direction is flat.</p>
+      <p>Weekly PIT, short for Pullback In Time, sells an XSP iron condor when the market is rotating and relatively flat. The S&amp;P 500 goes through periods of rotation. Growth lags and defensives lead, but the overall market stays relatively flat as breadth widens. The notes call this a pullback in time, because time needs to catch up to growth valuations. Direction is flat.</p>
       <p>An iron condor sells a put spread below the market and a call spread above it. If price stays between the short strikes, the position can keep the credit. The long wings cap the risk on either side.</p>
 
       <h2 id="position">The position</h2>
@@ -110,61 +109,106 @@
         </table>
       </div>
 
+      <h2 id="variations">Variations</h2>
+      <p>The notes do not list an alternate build or extra filter for this strategy.</p>
+
       <h2 id="entry-and-exit">Entry and exit</h2>
       <ol class="steps">
         <li><strong>Check that the trend is weak.</strong> Enter only if ADX is below 20.</li>
         <li><strong>Open the weekly condor</strong> with the four deltas above, 30 days to expiration.</li>
-        <li><strong>Take profit at Fibonacci levels</strong> if the fill is within $5 of those levels.</li>
+        <li><strong>Take profit at Fibonacci levels</strong> if the fill is within 1% of those levels (measured on the underlying).</li>
         <li><strong>Otherwise exit at 10 days before expiration.</strong></li>
       </ol>
       <p>The source notes say “fib levels” and do not name which Fibonacci ratios to use.</p>
       <h2 id="backtest">Option Alpha backtest</h2>
-      <p>These figures are from the public Option Alpha historical backtest linked in the source notes. They are not live account results and they are not guarantees.</p>
-      <div class="table-wrap">
+      <p>These figures are from the public Option Alpha historical backtest linked in the source notes. They are not live account results and they are not guarantees. <a href="https://app.optionalpha.com/backtests/compare/ZT5178715639179024030?saved=BT817871557336095094" target="_blank" rel="noopener noreferrer">Open the Option Alpha backtest</a></p>
+      <div class="table-wrap stats-table">
         <table>
           <thead>
             <tr>
-              <th scope="col">Test</th>
-              <th scope="col">Setup</th>
-              <th scope="col">Total P/L</th>
-              <th scope="col">Win rate</th>
-              <th scope="col">Profit factor</th>
-              <th scope="col">Max drawdown</th>
+              <th scope="col">Metric</th>
+              <th scope="col">Value</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Test A</td>
-              <td>XSP iron condor, 5Y</td>
-              <td>$7,344</td>
-              <td>70.9% (56W / 23L, 79 positions)</td>
+              <td>Starting capital</td>
+              <td>$100,000</td>
+            </tr>
+            <tr>
+              <td>Total P/L</td>
+              <td>$7,344 (+7.3% of capital)</td>
+            </tr>
+            <tr>
+              <td>Max drawdown</td>
+              <td>−$8,048</td>
+            </tr>
+            <tr>
+              <td>Positions</td>
+              <td>79</td>
+            </tr>
+            <tr>
+              <td>W/L</td>
+              <td>56W / 23L</td>
+            </tr>
+            <tr>
+              <td>Win rate</td>
+              <td>70.9%</td>
+            </tr>
+            <tr>
+              <td>Profit factor</td>
               <td>1.51</td>
-              <td>-$8,048</td>
+            </tr>
+            <tr>
+              <td>Sharpe</td>
+              <td>0.338</td>
+            </tr>
+            <tr>
+              <td>Sortino</td>
+              <td>0.054</td>
+            </tr>
+            <tr>
+              <td>Avg P/L per trade</td>
+              <td>$93</td>
+            </tr>
+            <tr>
+              <td>Avg risk</td>
+              <td>$2,516</td>
+            </tr>
+            <tr>
+              <td>Avg return on risk</td>
+              <td>3.7%</td>
+            </tr>
+            <tr>
+              <td>Avg credit/entry price</td>
+              <td>6.40</td>
+            </tr>
+            <tr>
+              <td>Best win</td>
+              <td>$1,480</td>
+            </tr>
+            <tr>
+              <td>Worst loss</td>
+              <td>−$2,170</td>
+            </tr>
+            <tr>
+              <td>Position limit</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>Slippage</td>
+              <td>$0.05</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="table-scroll-hint">On a narrow screen, swipe the table sideways to see every column.</p>
-      <figure class="chart backtest">
-        <a href="/trading/assets/mp06-weekly-pit-backtest.png" target="_blank" rel="noopener noreferrer">
-          <img src="/trading/assets/mp06-weekly-pit-backtest.png" width="1920" height="1072" alt="Option Alpha historical backtest screenshot for Weekly PIT, showing total P/L of $7,344 and a profit factor of 1.51.">
-        </a>
-        <figcaption><strong>Figure.</strong> Option Alpha historical backtest for Weekly PIT. This is a historical simulation, not a live account result. Open the image for a larger view. <a href="https://app.optionalpha.com/backtests/compare/ZT5178715639179024030?saved=BT817871557336095094" target="_blank" rel="noopener noreferrer">Open the Option Alpha backtest</a></figcaption>
-      </figure>
+      <p>The test exited at 10 days to expiration and did not use the Fibonacci take-profit rule, so that scale-out is not reflected in these results.</p>
 
       <h2 id="notes">Notes</h2>
       <div class="rule-box">
         <h3>When the notes say to turn it off</h3>
         <p>Turn the method off in multiyear downtrends.</p>
       </div>
-
-      <h2 id="recap">Recap</h2>
-      <ul>
-        <li><strong>Idea.</strong> Sell a weekly XSP iron condor when rotation keeps the index relatively flat.</li>
-        <li><strong>Filter.</strong> ADX below 20.</li>
-        <li><strong>Strikes.</strong> −0.10 / −0.30 puts and 0.30 / 0.10 calls, 30 DTE.</li>
-        <li><strong>Exit.</strong> Take profit at Fibonacci levels if within $5, or exit 10 days before expiration.</li>
-      </ul>
       <section class="support-block" aria-labelledby="support-title">
         <h2 class="support-label" id="support-title">Support my family by leaving a tip</h2>
         <p class="support-note">Tips are optional, and appreciated. They help keep these trading strategies free.</p>
