@@ -448,8 +448,31 @@ h1, h2, h3, h4, .brand-name, .tagline {
 .article h1 {
   font-size: clamp(2rem, 5.5vw, 2.85rem);
   font-weight: 700;
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.85rem;
   letter-spacing: -0.02em;
+}
+.strategy-highlight {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.15rem;
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 1rem;
+  background: var(--gold-soft);
+  border: 1px solid #e0c78a;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.strategy-highlight strong {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.stats-table table {
+  min-width: 0;
+}
+.stats-table tbody th {
+  white-space: normal;
 }
 .article h2 {
   font-size: clamp(1.4rem, 3vw, 1.75rem);
